@@ -7,141 +7,110 @@
 <meta name="description" content="Quyển sách thiệp mời kỷ niệm 15 năm ngày ra trường của Lớp 12A1, 2012 - 2027. Thời gian: 13 giờ 30, Thứ Sáu, ngày 01/01/2027 tại Trường THPT Số 1 Mường Khương. Thiệp kính mời quý thầy, cô.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --paper:#FDF7E7; --ink:#3D2E22; --navy:#4A3226; --navy2:#6B4A2F;
-    --gold:#B89A6A; --gold-light:#E8C87A; --gold-dark:#7A4A22; --line:rgba(122,74,34,.38); --muted:#6B5A44;
+    --ivory:#FDFBF6; --ivory2:#F8F3E8; --ink:#2B2620; --muted:#6E6252;
+    --gold:#B08D4A; --gold-light:#C9A86A; --line:rgba(176,141,74,.45);
   }
   *{box-sizing:border-box}
-  body{margin:0;background:radial-gradient(700px 420px at 50% -80px,rgba(255,240,190,.7),transparent 60%),linear-gradient(180deg,#EFE3C6,#E8DCC3 55%,#EFE3C6);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,-apple-system,sans-serif;line-height:1.8;min-height:100vh}
+  body{margin:0;background:#EFEAE0;color:var(--ink);font-family:"Be Vietnam Pro",system-ui,-apple-system,sans-serif;line-height:1.75;min-height:100vh}
   a{color:inherit}
-  .serif{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-weight:700}
-  .gold-text{background:linear-gradient(105deg,#8C6D2E,#C5A059 32%,#F0D48A 52%,#C5A059 72%,#8C6D2E);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s ease-in-out infinite}
-  @keyframes shine{0%,100%{background-position:0% center}50%{background-position:100% center}}
-  .small{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-dark);font-weight:600}
-  .icon{width:32px;height:32px;stroke:var(--gold-dark);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  .serif{font-family:"Playfair Display",Georgia,serif;font-weight:600}
+  .kicker{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:600}
+  .rule{width:56px;height:1px;background:var(--gold);margin:16px auto}
+  .icon{width:32px;height:32px;stroke:var(--gold);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
   .wrap{max-width:760px;margin:0 auto;padding:28px 18px 56px}
-
-  .book{position:relative;background:linear-gradient(135deg,#D9C5A0,#E8D6B0 55%,#D9C5A0);padding:13px;border:1px solid rgba(122,74,34,.55);border-radius:22px;box-shadow:0 30px 70px rgba(74,50,38,.35)}
-  .book:before{content:"";position:absolute;inset:7px;border:1px solid rgba(122,74,34,.35);border-radius:16px;pointer-events:none;z-index:30}
+  .book{position:relative;background:var(--ivory);padding:10px;border:1px solid var(--line);border-radius:6px;box-shadow:0 24px 60px rgba(43,38,32,.16)}
+  .book:before{content:"";position:absolute;inset:5px;border:1px solid rgba(176,141,74,.25);border-radius:4px;pointer-events:none;z-index:30}
   .book-stage{position:relative;height:min(780px, calc(100svh - 170px));overflow:hidden;perspective:2000px;cursor:grab}
-  .page{position:relative;background:repeating-linear-gradient(transparent 0 31px,rgba(160,120,60,.12) 31px 32px),linear-gradient(180deg,#FFFBEB,#FDF7E7 60%,#F7ECD2);padding:48px 48px 56px;height:100%;overflow:hidden;scrollbar-width:none;border-radius:14px;box-shadow:inset 0 0 0 1px rgba(197,160,89,.35), inset 0 -30px 60px rgba(197,160,89,.08)}
+  .page{position:relative;background:var(--ivory);padding:48px 52px 56px;height:100%;overflow:hidden;scrollbar-width:none;border-radius:4px}
   .page::-webkit-scrollbar{display:none}
-  .page:before{content:"";position:absolute;inset:12px;border:1px solid rgba(122,74,34,.28);border-radius:10px;pointer-events:none}
-  .page:after{content:"";position:absolute;top:0;bottom:0;left:0;width:10px;background:linear-gradient(90deg,rgba(74,50,38,.14),transparent);pointer-events:none}
-  .page.is-cover{background:linear-gradient(180deg,#F7EAD0,#FDF7E7);color:#3D2E22}
-  .page.is-cover .small{color:#7A4A22}
-  .page.is-cover p{color:#5A4632}
-  .page.is-cover strong{color:#3D2E22}
-
-  /* Tờ giấy lật thật: xoay quanh gáy trái, chậm 1,4 giây, có bóng đổ ở mép. */
+  .page:before{content:"";position:absolute;inset:14px;border:1px solid var(--line);pointer-events:none}
   .turn-sheet{position:absolute;inset:0;z-index:20;display:none;transform-origin:left center;transform:rotateY(0deg);transition:transform 1.5s cubic-bezier(.22,1,.36,1);backface-visibility:hidden;will-change:transform}
-  .turn-sheet{border-radius:14px;overflow:hidden}
-  .turn-sheet .turn-inner{position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 31px,rgba(160,120,60,.12) 31px 32px),linear-gradient(180deg,#FFFBEB,#FDF7E7 60%,#F7ECD2);padding:48px 48px 56px;border-radius:14px;box-shadow:24px 0 60px rgba(0,0,0,.35)}
-  .turn-sheet .turn-inner:before{content:"";position:absolute;inset:12px;border:1px solid rgba(122,74,34,.28);border-radius:10px;pointer-events:none}
-  .turn-sheet .turn-inner:after{content:"";position:absolute;top:0;bottom:0;right:0;width:42px;background:linear-gradient(90deg,transparent,rgba(74,50,38,.22));pointer-events:none}
-  .turn-sheet.is-cover .turn-inner{background:linear-gradient(180deg,#F7EAD0,#FDF7E7);color:#3D2E22}
-  .turn-sheet.is-cover .turn-inner .small{color:#7A4A22}
-
-  h2.sec{font-family:"Dancing Script",cursive;font-size:clamp(34px,7vw,42px);line-height:1.2;margin:0 0 8px;text-align:center;font-weight:700}
+  .turn-sheet{border-radius:4px;overflow:hidden}
+  .turn-sheet .turn-inner{position:absolute;inset:0;background:var(--ivory);padding:48px 52px 56px;border-radius:4px;box-shadow:24px 0 60px rgba(0,0,0,.18)}
+  .turn-sheet .turn-inner:before{content:"";position:absolute;inset:14px;border:1px solid var(--line);pointer-events:none}
+  h2.sec{font-family:"Playfair Display",serif;font-size:clamp(32px,6vw,38px);line-height:1.25;margin:0 0 10px;text-align:center;font-weight:600}
   .sec-sub{text-align:center;color:var(--muted);margin:0 0 28px}
-  .ornament{display:flex;align-items:center;gap:14px;justify-content:center;margin:14px auto;color:var(--gold)}
-  .ornament:before,.ornament:after{content:"";height:1px;width:64px;background:var(--line)}
-  .btn{display:inline-flex;align-items:center;gap:9px;border:0;cursor:pointer;background:var(--navy);color:#fff;padding:13px 24px;font-size:15px;border-radius:999px;font-weight:600;letter-spacing:.4px;transition:transform .3s ease,box-shadow .3s ease;text-decoration:none;position:relative;overflow:hidden}
-  .btn:hover{transform:translateY(-2px);box-shadow:0 16px 32px rgba(74,50,38,.28)}
-  .btn.gold{background:linear-gradient(105deg,#7A1A1A,#A32C2C,#C44A3A);color:#FFF7E7}
-  .btn.gold:after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .6s ease}
-  .btn.gold:hover:after{left:130%}
-  .btn.light{background:#fff;color:var(--navy);border:1px solid var(--line)}
+  .btn{display:inline-flex;align-items:center;gap:9px;border:0;cursor:pointer;background:var(--ink);color:#FDFBF6;padding:13px 24px;font-size:15px;border-radius:999px;font-weight:600;letter-spacing:.4px;transition:transform .3s ease,box-shadow .3s ease;text-decoration:none;position:relative;overflow:hidden}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 16px 32px rgba(43,38,32,.22)}
+  .btn.gold{background:#2B2620;color:#FDFBF6}
+  .btn.light{background:transparent;color:var(--ink);border:1px solid var(--line)}
   .page-fit{transition:transform .35s ease}
-  .chapter{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-dark);font-weight:600;text-align:center;margin:0 0 6px}
-  .prompt-box{margin-top:14px;border:1px dashed rgba(122,74,34,.55);border-radius:14px;padding:10px 14px;background:#FFF3B0;text-align:center;cursor:pointer}
-  .prompt-btn{display:block;width:100%;background:transparent;border:0;color:var(--gold-dark);font-weight:700;cursor:pointer;font-size:15px;letter-spacing:.06em;padding:10px 6px}
-  .prompt-text{margin:6px 0 0;font-size:15px;line-height:1.55;text-wrap:balance;color:var(--ink)}
-  .prompt-count{display:block;margin-top:6px;font-size:12px;letter-spacing:.18em;color:var(--muted)}
-  .prompt-answers{display:flex;gap:10px;justify-content:center;margin-top:10px}
-  .ans-btn{flex:1;max-width:120px;padding:9px 6px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--navy);font-weight:700;cursor:pointer;font-size:14px}
-  .ans-btn.selected{background:var(--navy);color:#F0D48A;border-color:var(--navy)}
-  .prompt-answer-msg{display:none}
   .confetti{position:fixed;inset:0;pointer-events:none;z-index:200;overflow:hidden}
   .confetti i{position:absolute;top:-16px;width:9px;height:14px;animation:confetti-fall 3.2s ease-in forwards}
   @keyframes confetti-fall{to{transform:translateY(105vh) rotate(720deg);opacity:.2}}
-  .progress{height:3px;background:rgba(122,74,34,.22);border-radius:999px;margin-top:16px;overflow:hidden}
-  .progress div{height:100%;background:linear-gradient(90deg,#7A4A22,#A32C2C);border-radius:999px;transition:width .6s ease}
-  .dust{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1;opacity:.35}
-  .dust i{position:absolute;bottom:-12px;width:4px;height:4px;border-radius:50%;background:#C9A86A;animation:rise 14s linear infinite}
-  .dust i:nth-child(1){left:8%;animation-delay:0s}.dust i:nth-child(2){left:22%;animation-delay:3s;animation-duration:17s}.dust i:nth-child(3){left:38%;animation-delay:6s}.dust i:nth-child(4){left:55%;animation-delay:1s;animation-duration:19s}.dust i:nth-child(5){left:70%;animation-delay:8s}.dust i:nth-child(6){left:85%;animation-delay:4s;animation-duration:16s}.dust i:nth-child(7){left:93%;animation-delay:10s}.dust i:nth-child(8){left:47%;animation-delay:12s}
-  @keyframes rise{from{transform:translateY(0);opacity:0}15%{opacity:1}to{transform:translateY(-105vh);opacity:0}}
+  .progress{height:2px;background:rgba(176,141,74,.25);border-radius:999px;margin-top:16px;overflow:hidden}
+  .progress div{height:100%;background:var(--gold);border-radius:999px;transition:width .6s ease}
+  .dust{display:none}
   .cover{text-align:center;padding-top:24px}
-  .env-box{border:2px solid #4A3226;border-radius:12px;padding:26px 20px;background:#FFFBEB}
-  .hand{font-family:"Dancing Script",cursive;font-size:clamp(38px,8vw,52px);line-height:1.15;margin:8px 0;font-weight:700}
-  .stamp{display:inline-block;border:2px dashed #A32C2C;padding:8px 14px;font-weight:700;color:#A32C2C;transform:rotate(2deg);margin-top:10px}
-  .cover p{text-wrap:balance}
-  .seal{width:84px;height:84px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#D95A4A,#A32C2C 60%,#7A1A1A);color:#FFF7E7;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:22px;font-weight:700;letter-spacing:.06em;box-shadow:0 14px 28px rgba(122,26,26,.4),0 0 0 6px rgba(163,44,44,.15)}
-  .cover h1{font-size:clamp(26px,5vw,32px);line-height:1.3;margin:10px 0;font-weight:700;text-wrap:balance}
-  .letter{font-size:16px;line-height:1.65;text-align:justify;text-align-last:left}
-  .letter p{margin:0 0 12px}
-  .detail{display:flex;align-items:flex-start;gap:14px;justify-content:flex-start;max-width:520px;margin:16px auto;font-size:17px}
-  .detail-text span{display:block;line-height:1.55;text-wrap:balance}
-  .detail-text .d2{font-size:15px;color:var(--muted)}
-  .foot-note{color:var(--muted);font-size:15px;line-height:1.65;text-wrap:balance}
-  .quote{font-size:clamp(20px,4.5vw,24px);line-height:1.6;font-weight:600;text-wrap:balance}
-  .count{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:560px;margin:26px auto 0}
-  .count div{background:#4A3226;color:#FFF7E7;padding:14px 6px;text-align:center;border:1px solid rgba(122,74,34,.5)}
-  .count b{display:block;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:32px;line-height:1;font-weight:700;color:var(--gold-light)}
-  .count span{font-size:11px;letter-spacing:.18em;text-transform:uppercase;opacity:.85}
-  .count-label{text-align:center;color:var(--muted);margin:24px 0 0;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
-  .detail .icon{width:22px;height:22px}
-  .timeline{max-width:600px;margin:0 auto;position:relative;padding-left:0}
-  .timeline:before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:2px;background:rgba(163,44,44,.45)}
-  .timeline article{position:relative;padding:0 0 20px 36px}
-  .timeline article:before{content:"";position:absolute;left:0;top:7px;width:13px;height:13px;background:#A32C2C;border:2px solid #FDF7E7;box-shadow:0 0 0 1px rgba(163,44,44,.5);transform:translateX(-50%) rotate(45deg)}
-  .timeline h4{margin:0;font-size:17px;text-wrap:balance}
-  .timeline p{margin:4px 0 0;color:var(--muted);font-size:15px}
+  .seal{width:76px;height:76px;margin:6px auto 18px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;font-family:"Playfair Display",serif;font-size:20px;font-weight:700;color:var(--gold);letter-spacing:.04em}
+  .cover-title{font-family:"Playfair Display",serif;font-size:clamp(34px,7vw,44px);line-height:1.2;margin:6px 0 8px;font-weight:600}
+  .cover-sub{font-size:17px;color:var(--muted)}
+  .meta{font-size:15px;letter-spacing:.06em}
+  .letter{font-size:16px;line-height:1.75;text-align:justify;text-align-last:center}
+  .letter p{margin:0 0 14px}
+  .letter p.center{text-align:center}
+  .detail{max-width:460px;margin:22px auto 0;text-align:left}
+  .detail div{display:flex;justify-content:space-between;gap:16px;padding:13px 2px;border-bottom:1px solid var(--line)}
+  .detail div:last-child{border-bottom:0}
+  .detail span:first-child{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:600;padding-top:3px}
+  .detail span:last-child{font-weight:600;text-align:right}
+  .quote{font-family:"Playfair Display",serif;font-size:clamp(20px,4.5vw,24px);line-height:1.55;font-style:italic;font-weight:500;text-align:center;margin:26px auto 0;max-width:520px}
+  .schedule{max-width:520px;margin:22px auto 0;text-align:left}
+  .schedule div{display:flex;gap:18px;padding:12px 2px;border-bottom:1px solid var(--line);align-items:baseline}
+  .schedule div:last-child{border-bottom:0}
+  .schedule time{flex:none;width:132px;font-family:"Playfair Display",serif;font-weight:700;color:var(--gold);font-size:16px}
+  .schedule span{font-size:15px;line-height:1.55}
+  .timeline{max-width:520px;margin:22px auto 0;text-align:left}
+  .timeline article{position:relative;padding:0 0 22px 30px}
+  .timeline article:before{content:"";position:absolute;left:5px;top:22px;bottom:0;width:1px;background:var(--line)}
+  .timeline article:last-child:before{display:none}
+  .timeline article:after{content:"";position:absolute;left:0;top:8px;width:11px;height:11px;border-radius:50%;background:var(--ivory);border:1.5px solid var(--gold)}
+  .timeline h3{font-family:"Playfair Display",serif;font-size:20px;margin:0 0 2px;font-weight:600;text-align:left}
+  .timeline p{margin:0;color:var(--muted);font-size:15px;text-align:left}
   .center{text-align:center}
-  .schedule{max-width:600px;margin:0 auto}
-  .schedule article{display:flex;gap:14px;padding:11px 0;border-bottom:1px dashed rgba(122,74,34,.38);text-align:left}
-  .schedule article:last-child{border-bottom:0}
-  .schedule time{flex:none;width:118px;font-weight:700;color:var(--gold-dark);font-size:15px;line-height:1.55}
-  .schedule p{margin:0;font-size:15px;line-height:1.55}
-  .invite-page{padding-top:4px}
   .actions{display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;margin-top:24px}
   .actions .btn{min-width:240px;justify-content:center}
-  #rsvpMsg{margin-top:16px;font-weight:600;color:#1F6B3A;min-height:24px;text-align:center;text-wrap:balance}
-  .rsvp-modal{position:fixed;inset:0;background:rgba(74,50,38,.62);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+  #rsvpMsg{margin-top:16px;font-weight:600;color:#1F6B3A;min-height:24px;text-align:center}
+  .count{display:flex;gap:12px;justify-content:center;margin:24px auto 0;max-width:520px}
+  .count div{flex:1;border:1px solid var(--line);padding:14px 4px;text-align:center}
+  .count b{display:block;font-family:"Playfair Display",serif;font-size:30px;line-height:1;color:var(--gold);font-weight:600}
+  .count span{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .count-label{text-align:center;color:var(--muted);margin:24px 0 0;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+  .rsvp-modal{position:fixed;inset:0;background:rgba(43,38,32,.55);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
   .rsvp-modal.open{display:flex}
-  .rsvp-card{background:#FDF7E7;border:1px solid rgba(122,74,34,.55);border-radius:20px;padding:28px 24px;max-width:360px;width:100%;box-shadow:0 30px 70px rgba(0,0,0,.5);text-align:left}
-  .rsvp-card h3{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:20px;font-weight:700;margin:0;text-align:center}
-  .rsvp-choice{text-align:center;color:var(--gold-dark);font-weight:700;margin:8px 0 4px}
+  .rsvp-card{background:#FDFBF6;border:1px solid var(--line);border-radius:6px;padding:28px 24px;max-width:360px;width:100%;box-shadow:0 30px 70px rgba(0,0,0,.4);text-align:left}
+  .rsvp-card h3{font-family:"Playfair Display",serif;font-size:22px;font-weight:600;margin:0;text-align:center}
+  .rsvp-choice{text-align:center;color:var(--gold);font-weight:700;margin:8px 0 4px}
   .rsvp-card label{display:block;font-size:14px;font-weight:700;margin:14px 0 6px}
-  .rsvp-card input{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16px;background:#fff;color:var(--ink)}
+  .rsvp-card input{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:6px;padding:12px 14px;font-size:16px;background:#fff;color:var(--ink)}
   #rsvpError{margin:10px 0 0;font-size:14px;color:#B42318;min-height:20px;text-align:center}
-
   @media (max-width:600px){
-    .page,.turn-sheet .turn-inner{padding:28px 20px 28px}
-    .letter{font-size:15px;line-height:1.6}
-    .letter p{margin:0 0 10px}
-    .ornament{margin:10px auto}
-    .cover{padding-top:16px}
+    .page,.turn-sheet .turn-inner{padding:40px 26px 44px}
+    .letter{font-size:15px;line-height:1.7}
+    .cover-title{font-size:34px}
+    .quote{font-size:20px}
+    .schedule time{width:112px;font-size:14px}
+    .count b{font-size:24px}
   }
   .book-nav{display:flex;align-items:center;justify-content:space-between;margin-top:16px}
-  .navbtn{background:transparent;border:1px solid rgba(122,74,34,.55);border-radius:999px;color:#4A3226;padding:11px 16px;cursor:pointer;display:inline-flex;align-items:center}
+  .navbtn{background:transparent;border:1px solid var(--line);border-radius:999px;color:var(--ink);padding:11px 16px;cursor:pointer;display:inline-flex;align-items:center}
   .navbtn:disabled{opacity:.3;cursor:default}
   .navbtn .icon{width:20px;height:20px;stroke:currentColor}
-  .page-ind{color:#4A3226;font-size:13px;letter-spacing:.18em}
+  .page-ind{color:var(--ink);font-size:13px;letter-spacing:.18em}
   .music-row{display:flex;justify-content:center;margin-top:14px}
-  #musicBtn{display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:#FFF7E7;border:1px solid rgba(122,74,34,.5);padding:11px 20px;border-radius:999px;cursor:pointer;font-weight:600;box-shadow:0 14px 30px rgba(74,50,38,.35)}
-  #musicBtn .icon{width:18px;height:18px;stroke:#E8C87A}
+  #musicBtn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#FDFBF6;border:1px solid var(--line);padding:11px 20px;border-radius:999px;cursor:pointer;font-weight:600;box-shadow:0 14px 30px rgba(43,38,32,.25)}
+  #musicBtn .icon{width:18px;height:18px;stroke:#C9A86A}
   #bgAudio{display:none}
   @media (max-width:480px){
     .wrap{padding:16px 10px 40px}
-    .book{padding:9px}
-    .page,.turn-sheet .turn-inner{padding:28px 14px 28px}
+    .book{padding:8px}
+    .page,.turn-sheet .turn-inner{padding:36px 20px 40px}
   }
   @media(prefers-reduced-motion:reduce){
     .turn-sheet{transition:none}
-    .dust{display:none}
   }
 </style>
 </head>
@@ -156,7 +125,7 @@
   </div>
   <div class="book-nav">
     <button class="navbtn" id="prevBtn" type="button" aria-label="Trang trước"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-    <div class="page-ind" id="pageInd">1 / 9</div>
+    <div class="page-ind" id="pageInd">1 / 6</div>
     <button class="navbtn" id="nextBtn" type="button" aria-label="Trang sau"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
   </div>
   <div class="progress"><div id="progressBar" style="width:12.5%"></div></div>
@@ -175,106 +144,75 @@
   const pages = [
     {
       cover: true,
-      html: `<div class="cover"><div class="env-box">
-        <div class="small">Thư Gửi Từ Năm 2012 • Lớp 12A1</div>
+      html: `<div class="cover">
+        <span class="kicker">Lớp 12A1 &nbsp;•&nbsp; 2012 — 2027</span>
         <div class="seal">12A1</div>
-        <div class="hand">Kính gửi thầy, cô</div>
-        <h1 class="serif" style="line-height:1.3;margin:6px 0">Kỷ Niệm Ngày Ra Trường</h1>
-        <div class="ornament"><span>◆</span></div>
-        <p>Người gửi: Lớp 12A1<br>Người nhận: Quý thầy, cô</p>
-        <p><strong>Trường THPT Số 1 Mường Khương</strong><br>2012 — 2027</p>
-        <p>Thứ Sáu • 01/01/2027 • 13 Giờ 30</p>
-        <div><span class="stamp">Mường Khương — 01/01/2027</span></div>
+        <p class="cover-sub">Kính gửi thầy, cô</p>
+        <h1 class="cover-title">Kỷ Niệm Ngày<br>Ra Trường</h1>
+        <div class="rule"></div>
+        <p class="meta"><strong>Trường THPT Số 1 Mường Khương</strong><br>Thứ Sáu, ngày 01 tháng 01 năm 2027 &nbsp;•&nbsp; 13 giờ 30</p>
+        <p class="meta" style="color:var(--muted)">Người gửi: Lớp 12A1 &nbsp;•&nbsp; Người nhận: Quý thầy, cô</p>
         <div class="actions"><button class="btn gold" type="button" data-action="open-book">Mở Thư Ra Xem</button></div>
-      </div></div>`
+      </div>`
     },
     {
-      html: `<div class="chapter">Mở Đầu</div>
-        <h2 class="sec">Lời Mở Đầu</h2>
-        <div class="ornament"><span>◆</span></div>
+      html: `<span class="kicker" style="display:block;text-align:center;margin-bottom:14px">Lời tri ân</span>
+        <h2 class="sec">Thưa thầy, cô</h2>
+        <div class="rule"></div>
         <div class="letter">
-          <p>Kính thưa quý thầy, cô, mười lăm năm trước, chúng em cùng bước vào một lớp học, cùng ngồi dưới một mái trường, cùng lớn lên trong những buổi sáng đến lớp và những buổi chiều tan học vội vã.</p>
-          <p>Thời gian đưa mỗi người đi một hướng khác nhau. Có người ở lại quê hương, có người lập nghiệp nơi xa, nhưng có một điều không thay đổi: chúng em vẫn là học trò Lớp 12A1 của thầy, cô.</p>
-          <p>Cuốn sách này là lời tri ân và lời hẹn trở về. Xin mời thầy, cô mở từng trang thật chậm, để đến trang cuối cùng, thầy, cô lại gặp những học trò năm ấy.</p>
-          <p style="text-align:right"><em>Thân gửi quý thầy, cô.</em></p>
+          <p>Mười lăm năm trước, chúng em bước vào lớp học này với bao bỡ ngỡ. Thầy, cô đã dìu dắt chúng em qua từng bài học, từng kỳ thi, và cả những ngày tháng tuổi trẻ tưởng chừng dài mãi.</p>
+          <p>Thời gian đưa mỗi người đi một hướng khác nhau, nhưng có một điều không thay đổi: chúng em vẫn là học trò Lớp 12A1 của thầy, cô.</p>
+          <p>Ngày hội ngộ này, chúng em xin được trở về, để nói lời cảm ơn, và để gặp lại những người đã cho chúng em cả một thời học trò.</p>
+          <p class="center" style="color:var(--muted)"><em>— Tập thể Lớp 12A1 —</em></p>
         </div>`
     },
     {
-      html: `<div class="chapter">Chương 1</div>
-        <h2 class="sec">Lớp Học Năm Ấy</h2>
-        <div class="ornament"><span>◆</span></div>
+      html: `<span class="kicker" style="display:block;text-align:center;margin-bottom:14px">Trân trọng kính mời</span>
+        <h2 class="sec">Ngày hội ngộ</h2>
+        <div class="rule"></div>
         <div class="letter">
-          <p>Nhớ những buổi sáng đến lớp, tiếng trống trường vang lên, cả lớp vội vã vào chỗ ngồi, bảng đen còn thơm mùi phấn mới.</p>
-          <p>Giờ ra chơi, sân trường rộn ràng tiếng cười. Những câu chuyện chưa kể hết đã phải quay lại lớp, hẹn nhau kể tiếp vào giờ sau.</p>
-          <p>Có những bài học khó, những lần kiểm tra hồi hộp, những lúc giận nhau rồi lại làm lành ngay trong ngày. Ngồi cạnh nhau, mọi thứ đều nhẹ nhàng hơn rất nhiều.</p>
+          <p>Nhân dịp kỷ niệm 15 năm ngày ra trường, tập thể Lớp 12A1 trân trọng kính mời quý thầy, cô trở về mái trường xưa, gặp lại những học trò năm ấy.</p>
         </div>
-        <div class="prompt-box"><button class="prompt-btn" type="button" data-i="0" data-prompts="Thầy, cô có còn nhớ lớp học 12A1 năm ấy không?|Thầy, cô có còn nhớ tiếng trống trường ngày ấy không?|Thầy, cô có nhớ những buổi sáng đến lớp của chúng em không?">Xem Câu Hỏi Khác</button><p class="prompt-text">Thầy, cô có còn nhớ lớp học 12A1 năm ấy không?</p><span class="prompt-count">Câu hỏi 1 / 3</span><div class="prompt-answers"><button class="ans-btn" type="button" data-ans="Có">Có</button><button class="ans-btn" type="button" data-ans="Không">Không</button></div><p class="prompt-answer-msg"></p></div>`
+        <div class="detail">
+          <div><span>Thời gian</span><span>13 giờ 30 — Thứ Sáu<br>Ngày 01/01/2027</span></div>
+          <div><span>Địa điểm</span><span>Trường THPT Số 1<br>Mường Khương</span></div>
+          <div><span>Lớp</span><span>12A1 — 2012 — 2027</span></div>
+        </div>
+        <p class="quote">“Sự hiện diện của thầy, cô là món quà ý nghĩa nhất cho ngày hội ngộ này.”</p>`
     },
     {
-      html: `<div class="chapter">Chương 2</div>
-        <h2 class="sec">Mùa Hè Chia Tay</h2>
-        <div class="ornament"><span>◆</span></div>
-        <div class="letter">
-          <p>Mùa hè cuối cùng đến rất nhanh. Khi những ngày cuối năm học trôi qua, ai cũng hiểu rằng mình sắp phải xa nhau, xa những người bạn đã gắn bó suốt bao năm.</p>
-          <p>Ngày chia tay, không ai nói được nhiều. Chỉ một cái ôm, một lời hẹn gặp lại, và một nỗi buồn lặng lẽ mà mãi sau này mới hiểu hết.</p>
-          <p>Mỗi người mang theo một ước mơ, rời khỏi mái trường, mang theo cả một phần tuổi trẻ của nhau. Và từ đó, chúng em bắt đầu một hành trình dài mang tên trưởng thành.</p>
-        </div>
-        <div class="prompt-box"><button class="prompt-btn" type="button" data-i="0" data-prompts="Thầy, cô có nhớ ngày chia tay của lớp 12A1 không?|Thầy, cô có điều gì chưa kịp nói với học trò trước khi chia tay không?|Thầy, cô có nhớ mùa hè cuối cùng của lớp 12A1 không?">Xem Câu Hỏi Khác</button><p class="prompt-text">Thầy, cô có nhớ ngày chia tay của lớp 12A1 không?</p><span class="prompt-count">Câu hỏi 1 / 3</span><div class="prompt-answers"><button class="ans-btn" type="button" data-ans="Có">Có</button><button class="ans-btn" type="button" data-ans="Không">Không</button></div><p class="prompt-answer-msg"></p></div>`
-    },
-    {
-      html: `<div class="chapter">Chương 3</div>
-        <h2 class="sec">Mười Lăm Năm Sau</h2>
-        <div class="ornament"><span>◆</span></div>
-        <div class="letter">
-          <p>Mười lăm năm trôi qua, tóc đã khác, cuộc sống đã khác, nhưng mỗi khi nghe một bài hát cũ, lòng lại trở về lớp học năm ấy, nơi có những người bạn chưa bao giờ quên.</p>
-          <p>Có những người bạn lâu rồi chưa gặp, có những cái tên chỉ cần nhắc đến là cả một thời học trò ùa về, với tiếng cười và những ước mơ còn dang dở.</p>
-          <p>Và rồi một ngày, chúng em nhận ra: điều quý nhất không phải là thời gian đã qua, mà là những người đã cùng mình đi qua thời gian ấy. Vì vậy, ngày hội ngộ này mới thật đáng chờ đợi.</p>
-        </div>
-        <div class="prompt-box"><button class="prompt-btn" type="button" data-i="0" data-prompts="Nếu gặp lại nhau vào ngày 01/01/2027, thầy, cô có muốn nói một điều với học trò không?|Có bài hát cũ nào khiến thầy, cô nhớ về lớp học ngay lập tức không?|Thầy, cô có muốn gặp lại những học trò cũ trong ngày hội ngộ này không?">Xem Câu Hỏi Khác</button><p class="prompt-text">Nếu gặp lại nhau vào ngày 01/01/2027, thầy, cô có muốn nói một điều với học trò không?</p><span class="prompt-count">Câu hỏi 1 / 3</span><div class="prompt-answers"><button class="ans-btn" type="button" data-ans="Có">Có</button><button class="ans-btn" type="button" data-ans="Không">Không</button></div><p class="prompt-answer-msg"></p></div>`
-    },
-    {
-      html: `<div class="invite-page"><h2 class="sec">Lời Mời</h2>
-        <div class="ornament"><span>◆</span></div>
-        <div class="letter">
-          <p>Nhân dịp kỷ niệm 15 năm ngày ra trường, tập thể Lớp 12A1 trân trọng kính mời quý thầy, cô trở về mái trường xưa, gặp lại những học trò năm ấy, cùng nhau ôn lại những câu chuyện cũ và viết tiếp một kỷ niệm mới.</p>
-        </div>
-        <div class="detail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div class="detail-text"><span class="d1"><strong>13 Giờ 30</strong></span><span class="d2">Thứ Sáu, Ngày 01/01/2027</span></div></div>
-        <div class="detail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-4-4.5-7-7.8-7-11a7 7 0 0 1 14 0c0 3.2-3 6.5-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><div class="detail-text"><span class="d1"><strong>Trường THPT Số 1</strong></span><span class="d2">Mường Khương</span></div></div>
-        <div class="detail"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1 4 2 6 2s6-1 6-2v-5"/><path d="M22 10v5"/></svg><div class="detail-text"><span class="d1"><strong>Lớp 12A1 — 2012 — 2027</strong></span></div></div>
-        <div class="ornament"><span>◆</span></div>
-        <p class="serif quote center">“Sự hiện diện của thầy, cô là món quà ý nghĩa nhất<br>cho ngày hội ngộ này.”</p></div>`
-    },
-    {
-      html: `<h2 class="sec">Lịch Trình</h2>
-        <div class="ornament"><span>◆</span></div>
-        <p class="sec-sub">Thứ Sáu, Ngày 01/01/2027 • Trường THPT Số 1 Mường Khương</p>
+      html: `<span class="kicker" style="display:block;text-align:center;margin-bottom:14px">Thứ Sáu, 01/01/2027</span>
+        <h2 class="sec">Lịch trình</h2>
+        <div class="rule"></div>
         <div class="schedule">
-          <article><time>13h30 – 14h00</time><p>Đón đại biểu</p></article>
-          <article><time>14h00 – 14h30</time><p>Tuyên bố lý do, giới thiệu đại biểu</p></article>
-          <article><time>14h30 – 14h40</time><p>Clip của lớp</p></article>
-          <article><time>14h40 – 14h50</time><p>Đại diện lớp phát biểu</p></article>
-          <article><time>14h50 – 15h00</time><p>Ban Giám hiệu phát biểu</p></article>
-          <article><time>15h00 – 15h15</time><p>Giáo viên chủ nhiệm lớp 12A1 phát biểu</p></article>
-          <article><time>15h15 – 15h30</time><p>Tâm sự thầy cô bộ môn và học sinh lớp</p></article>
-          <article><time>15h30 – 16h30</time><p>Tặng quà lưu niệm, chụp ảnh</p></article>
-          <article><time>18h00</time><p>Liên hoan</p></article>
+          <div><time>13h30 – 14h00</time><span>Đón đại biểu</span></div>
+          <div><time>14h00 – 14h30</time><span>Tuyên bố lý do, giới thiệu đại biểu</span></div>
+          <div><time>14h30 – 14h40</time><span>Clip của lớp</span></div>
+          <div><time>14h40 – 14h50</time><span>Đại diện lớp phát biểu</span></div>
+          <div><time>14h50 – 15h00</time><span>Ban Giám hiệu phát biểu</span></div>
+          <div><time>15h00 – 15h15</time><span>Giáo viên chủ nhiệm lớp 12A1 phát biểu</span></div>
+          <div><time>15h15 – 15h30</time><span>Tâm sự thầy cô bộ môn và học sinh lớp</span></div>
+          <div><time>15h30 – 16h30</time><span>Tặng quà lưu niệm, chụp ảnh</span></div>
+          <div><time>18h00</time><span>Liên hoan</span></div>
         </div>`
     },
     {
-      html: `<h2 class="sec">Hành Trình 15 Năm</h2>
-        <div class="ornament"><span>◆</span></div>
+      html: `<span class="kicker" style="display:block;text-align:center;margin-bottom:14px">2012 — 2027</span>
+        <h2 class="sec">Hành trình 15 năm</h2>
+        <div class="rule"></div>
         <div class="timeline">
-          <article><h4>2012 — Lớp 12A1 Ra Trường</h4><p>Khép lại những năm tháng học trò tại Trường THPT Số 1 Mường Khương.</p></article>
-          <article><h4>2012 — 2027 — Mỗi Người Một Hành Trình</h4><p>15 năm trưởng thành, nhưng tình bạn cùng lớp vẫn còn đó.</p></article>
-          <article><h4>01/01/2027 — Trở Về</h4><p>13 giờ 30, Lớp 12A1 gặp lại quý thầy, cô tại chính nơi mọi kỷ niệm bắt đầu.</p></article>
+          <article><h3>2012 — Lớp 12A1 ra trường</h3><p>Khép lại những năm tháng học trò tại Trường THPT Số 1 Mường Khương.</p></article>
+          <article><h3>2012 — 2027 — Mỗi người một hành trình</h3><p>15 năm trưởng thành, nhưng tình thầy trò và tình bạn cùng lớp vẫn còn đó.</p></article>
+          <article><h3>01/01/2027 — Trở về</h3><p>13 giờ 30, Lớp 12A1 gặp lại quý thầy, cô tại chính nơi mọi kỷ niệm bắt đầu.</p></article>
         </div>`
     },
     {
-      html: `<div class="center final-page">
-        <h2 class="sec">Hẹn Gặp Lại</h2>
-        <div class="ornament"><span>◆</span></div>
-        <p class="serif quote">“15 năm có thể làm thay đổi<br>rất nhiều thứ, nhưng không<br>làm phai đi tình bạn thuở học trò.”</p>
-        <p style="margin-top:14px"><strong>Thầy, cô có tham dự<br>ngày hội ngộ này không?</strong></p>
+      html: `<div class="center">
+        <span class="kicker">Hẹn gặp lại</span>
+        <h2 class="sec">Hẹn gặp thầy, cô</h2>
+        <div class="rule"></div>
+        <p class="quote">“15 năm có thể làm thay đổi rất nhiều thứ, nhưng không làm phai đi tình thầy trò.”</p>
+        <p style="margin-top:20px"><strong>Thầy, cô có tham dự<br>ngày hội ngộ này không?</strong></p>
         <div class="actions">
           <button class="btn gold" type="button" data-rsvp="Tôi sẽ tham dự">Tôi Sẽ Tham Dự</button>
           <button class="btn light" type="button" data-rsvp="Tôi không tham dự được">Tôi Không Tham Dự Được</button>
@@ -287,7 +225,6 @@
           <div><b id="m">—</b><span>Phút</span></div>
           <div><b id="s">—</b><span>Giây</span></div>
         </div>
-
       </div>`
     }
   ];
@@ -479,7 +416,7 @@
   function celebrate(){
     const layer = document.createElement('div');
     layer.className = 'confetti';
-    const colors = ['#A32C2C','#E8C87A','#4A3226','#FDF7E7','#B89A6A'];
+    const colors = ['#B08D4A','#C9A86A','#2B2620','#FDFBF6','#6E6252'];
     for (let i = 0; i < 80; i++) {
       const piece = document.createElement('i');
       piece.style.left = Math.random() * 100 + '%';
