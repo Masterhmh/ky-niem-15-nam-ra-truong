@@ -143,7 +143,7 @@
   </div>
 </div>
 
-<audio id="bgAudio" src="music.mp3" loop preload="auto" autoplay playsinline></audio>
+<audio id="bgAudio" src="music.mp3?v=20261206" loop preload="auto" autoplay playsinline></audio>
 
 <script>
   const $ = id => document.getElementById(id);
@@ -340,7 +340,18 @@
   // Nhạc nền phát từ file music.mp3 trong repo, có nút Tắt/Bật. Nếu file chưa tải được thì dùng giai điệu dự phòng.
   let musicOn = false, musicAutoStarted = false;
   let audioCtx = null, musicTimer = null, noteIndex = 0;
-  const melody = [523.25, 587.33, 659.25, 783.99, 880.00, 783.99, 659.25, 587.33];
+  // Diep khuc Mong Uoc Ky Niem Xua (La truong): [tan so Hz, so phach], nhip 76 BPM.
+  const melody = [
+    [659.25,1.5],[554.37,0.5],[493.88,1],[440.00,1.5],[493.88,0.5],[554.37,1],[587.33,1],[659.25,2],
+    [659.25,1],[739.99,1],[659.25,1],[587.33,1.5],[554.37,0.5],[493.88,1],[440.00,1],[493.88,1.5],[440.00,2],
+    [659.25,1],[587.33,1],[554.37,1],[493.88,1],[440.00,0.5],[493.88,0.5],[554.37,1],[587.33,1.5],
+    [659.25,1],[587.33,1],[554.37,1],[493.88,1],[440.00,1],[493.88,1],[440.00,2],
+    [493.88,1],[554.37,1],[587.33,1],[659.25,1],[587.33,1],[554.37,1],[493.88,1],[440.00,2.5],
+    [659.25,1],[587.33,1],[554.37,1],[493.88,1],[440.00,0.5],[493.88,0.5],[554.37,1],[587.33,1],[659.25,2],
+    [659.25,1],[587.33,1],[554.37,1],[493.88,1],[440.00,1],[493.88,1],[554.37,1],[587.33,1],[659.25,2],
+    [587.33,1],[554.37,1],[493.88,1],[440.00,1],[493.88,1],[554.37,1],[587.33,1],[659.25,1],[440.00,3]
+  ];
+  const FALLBACK_BEAT = 60 / 76 * 1000;
   function playNote(freq){
     if (!audioCtx) return;
     const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
@@ -356,10 +367,15 @@
     if (!audioCtx) { try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e) { return; } }
     if (audioCtx.state === 'suspended') audioCtx.resume();
     if (musicTimer) return;
-    musicTimer = setInterval(() => { playNote(melody[noteIndex % melody.length]); noteIndex++; }, 2100);
-    playNote(melody[0]); noteIndex = 1;
+    const step = () => {
+      if (!musicTimer) return;
+      const n = melody[noteIndex % melody.length];
+      playNote(n[0]); noteIndex++;
+      musicTimer = setTimeout(step, n[1] * FALLBACK_BEAT);
+    };
+    musicTimer = setTimeout(step, 0);
   }
-  function stopFallback(){ if (musicTimer) { clearInterval(musicTimer); musicTimer = null; } }
+  function stopFallback(){ if (musicTimer) { clearTimeout(musicTimer); musicTimer = null; } }
   function setMusicLabel(){ $('musicLabel').textContent = musicOn ? 'Tắt Nhạc' : 'Bật Nhạc'; }
   function startMusic(){
     if (musicOn) return;
