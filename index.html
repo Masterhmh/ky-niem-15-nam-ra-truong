@@ -11,45 +11,45 @@
 <style>
   :root{
     --ivory:#FDFBF6; --ivory2:#F8F3E8; --ink:#2B2620; --muted:#6E6252;
-    --gold:#B08D4A; --gold-light:#C9A86A; --line:rgba(176,141,74,.45);
+    --gold:#9A7B2E; --gold-light:#C9A86A; --line:rgba(176,141,74,.45);
   }
   *{box-sizing:border-box}
   body{margin:0;background:#EFEAE0;color:var(--ink);font-family:"Be Vietnam Pro",system-ui,-apple-system,sans-serif;line-height:1.75;min-height:100vh}
   a{color:inherit}
   .serif{font-family:"Playfair Display",Georgia,serif;font-weight:600}
-  .kicker{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:600}
+  .kicker{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);font-weight:600}
   .rule{width:56px;height:1px;background:var(--gold);margin:16px auto}
   .icon{width:32px;height:32px;stroke:var(--gold);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
   .wrap{max-width:760px;margin:0 auto;padding:28px 18px 56px}
-  .book{position:relative;background:var(--ivory);padding:10px;border:1px solid var(--line);border-radius:6px;box-shadow:0 24px 60px rgba(43,38,32,.16)}
-  .book:before{content:"";position:absolute;inset:5px;border:1px solid rgba(176,141,74,.25);border-radius:4px;pointer-events:none;z-index:30}
+  .book{position:relative;background:var(--ivory);padding:12px;border:1px solid var(--line);border-radius:6px;box-shadow:0 24px 60px rgba(43,38,32,.16)}
   .book-stage{position:relative;height:min(780px, calc(100svh - 170px));overflow:hidden;perspective:2000px;cursor:grab}
-  .page{position:relative;background:var(--ivory);padding:48px 52px 56px;height:100%;overflow:hidden;scrollbar-width:none;border-radius:4px}
+  .page{position:relative;background:var(--ivory);padding:48px 52px 56px;height:100%;overflow:hidden;scrollbar-width:none;border-radius:4px;display:flex;flex-direction:column;justify-content:center}
   .page::-webkit-scrollbar{display:none}
   .page:before{content:"";position:absolute;inset:14px;border:1px solid var(--line);pointer-events:none}
   .turn-sheet{position:absolute;inset:0;z-index:20;display:none;transform-origin:left center;transform:rotateY(0deg);transition:transform 1.5s cubic-bezier(.22,1,.36,1);backface-visibility:hidden;will-change:transform}
   .turn-sheet{border-radius:4px;overflow:hidden}
-  .turn-sheet .turn-inner{position:absolute;inset:0;background:var(--ivory);padding:48px 52px 56px;border-radius:4px;box-shadow:24px 0 60px rgba(0,0,0,.18)}
+  .turn-sheet .turn-inner{position:absolute;inset:0;background:var(--ivory);padding:48px 52px 56px;border-radius:4px;box-shadow:24px 0 60px rgba(0,0,0,.18);display:flex;flex-direction:column;justify-content:center}
   .turn-sheet .turn-inner:before{content:"";position:absolute;inset:14px;border:1px solid var(--line);pointer-events:none}
-  h2.sec{font-family:"Playfair Display",serif;font-size:clamp(32px,6vw,38px);line-height:1.25;margin:0 0 10px;text-align:center;font-weight:600}
+  h2.sec{font-family:"Playfair Display",serif;font-size:clamp(34px,6.5vw,42px);line-height:1.2;margin:0 0 10px;text-align:center;font-weight:600}
   .sec-sub{text-align:center;color:var(--muted);margin:0 0 28px}
-  .btn{display:inline-flex;align-items:center;gap:9px;border:0;cursor:pointer;background:var(--ink);color:#FDFBF6;padding:13px 24px;font-size:15px;border-radius:999px;font-weight:600;letter-spacing:.4px;transition:transform .3s ease,box-shadow .3s ease;text-decoration:none;position:relative;overflow:hidden}
+  .btn{display:inline-flex;align-items:center;gap:9px;border:0;cursor:pointer;background:var(--ink);color:#FDFBF6;padding:14px 28px;font-size:15px;border-radius:999px;font-weight:600;letter-spacing:.06em;transition:transform .3s ease,box-shadow .3s ease;text-decoration:none;position:relative;overflow:hidden}
   .btn:hover{transform:translateY(-2px);box-shadow:0 16px 32px rgba(43,38,32,.22)}
   .btn.gold{background:#2B2620;color:#FDFBF6}
   .btn.light{background:transparent;color:var(--ink);border:1px solid var(--line)}
-  .page-fit{transition:transform .35s ease}
+  .page-fit{transition:transform .35s ease;width:100%}
   .confetti{position:fixed;inset:0;pointer-events:none;z-index:200;overflow:hidden}
   .confetti i{position:absolute;top:-16px;width:9px;height:14px;animation:confetti-fall 3.2s ease-in forwards}
   @keyframes confetti-fall{to{transform:translateY(105vh) rotate(720deg);opacity:.2}}
   .progress{height:2px;background:rgba(176,141,74,.25);border-radius:999px;margin-top:16px;overflow:hidden}
   .progress div{height:100%;background:var(--gold);border-radius:999px;transition:width .6s ease}
   .dust{display:none}
-  .cover{text-align:center;padding-top:24px}
-  .seal{width:76px;height:76px;margin:6px auto 18px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;font-family:"Playfair Display",serif;font-size:20px;font-weight:700;color:var(--gold);letter-spacing:.04em}
-  .cover-title{font-family:"Playfair Display",serif;font-size:clamp(34px,7vw,44px);line-height:1.2;margin:6px 0 8px;font-weight:600}
-  .cover-sub{font-size:17px;color:var(--muted)}
-  .meta{font-size:15px;letter-spacing:.06em}
-  .letter{font-size:16px;line-height:1.75;text-align:justify;text-align-last:center}
+  .cover{text-align:center;padding-top:8px}
+  .cover .kicker{display:block;margin-bottom:22px}
+  .cover-title{font-family:"Playfair Display",serif;font-size:clamp(36px,7.5vw,48px);line-height:1.18;letter-spacing:.01em;margin:6px 0 8px;font-weight:600}
+  .cover-sub{font-family:"Playfair Display",serif;font-style:italic;font-size:21px;color:var(--ink)}
+  .meta{font-size:15px;letter-spacing:.06em;line-height:1.9}
+  .meta .time-line{font-family:"Playfair Display",serif;font-size:22px;font-weight:700;color:var(--gold);letter-spacing:.08em;white-space:nowrap}
+  .letter{font-size:16px;line-height:1.85;max-width:520px;margin:0 auto;text-align:justify;text-align-last:center}
   .letter p{margin:0 0 14px}
   .letter p.center{text-align:center}
   .detail{max-width:460px;margin:22px auto 0;text-align:left}
@@ -57,12 +57,12 @@
   .detail div:last-child{border-bottom:0}
   .detail span:first-child{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:600;padding-top:3px}
   .detail span:last-child{font-weight:600;text-align:right}
-  .quote{font-family:"Playfair Display",serif;font-size:clamp(20px,4.5vw,24px);line-height:1.55;font-style:italic;font-weight:500;text-align:center;margin:26px auto 0;max-width:520px}
+  .quote{font-family:"Playfair Display",serif;font-size:clamp(21px,4.5vw,25px);line-height:1.6;font-style:italic;font-weight:500;text-align:center;margin:26px auto 0;max-width:520px}
   .schedule{max-width:520px;margin:22px auto 0;text-align:left}
-  .schedule div{display:flex;gap:18px;padding:12px 2px;border-bottom:1px solid var(--line);align-items:baseline}
+  .schedule div{display:flex;gap:20px;padding:15px 2px;border-bottom:1px solid var(--line);align-items:baseline}
   .schedule div:last-child{border-bottom:0}
-  .schedule time{flex:none;width:132px;font-family:"Playfair Display",serif;font-weight:700;color:var(--gold);font-size:16px}
-  .schedule span{font-size:15px;line-height:1.55}
+  .schedule time{flex:none;width:138px;font-family:"Playfair Display",serif;font-weight:700;color:var(--gold);font-size:17px;letter-spacing:.02em}
+  .schedule span{font-size:16px;line-height:1.6}
   .timeline{max-width:520px;margin:22px auto 0;text-align:left}
   .timeline article{position:relative;padding:0 0 22px 30px}
   .timeline article:before{content:"";position:absolute;left:5px;top:22px;bottom:0;width:1px;background:var(--line)}
@@ -72,11 +72,11 @@
   .timeline p{margin:0;color:var(--muted);font-size:15px;text-align:left}
   .center{text-align:center}
   .actions{display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;margin-top:24px}
-  .actions .btn{min-width:240px;justify-content:center}
+  .actions .btn{min-width:260px;justify-content:center}
   #rsvpMsg{margin-top:16px;font-weight:600;color:#1F6B3A;min-height:24px;text-align:center}
   .count{display:flex;gap:12px;justify-content:center;margin:24px auto 0;max-width:520px}
   .count div{flex:1;border:1px solid var(--line);padding:14px 4px;text-align:center}
-  .count b{display:block;font-family:"Playfair Display",serif;font-size:30px;line-height:1;color:var(--gold);font-weight:600}
+  .count b{display:block;font-family:"Playfair Display",serif;font-size:34px;line-height:1;color:var(--gold);font-weight:600}
   .count span{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
   .count-label{text-align:center;color:var(--muted);margin:24px 0 0;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
   .rsvp-modal{position:fixed;inset:0;background:rgba(43,38,32,.55);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
@@ -89,6 +89,9 @@
   #rsvpError{margin:10px 0 0;font-size:14px;color:#B42318;min-height:20px;text-align:center}
   @media (max-width:600px){
     .page,.turn-sheet .turn-inner{padding:40px 26px 44px}
+    .schedule div{flex-direction:column;gap:2px;padding:14px 2px}
+    .schedule time{width:auto;font-size:13px;letter-spacing:.16em;text-transform:uppercase}
+    .schedule span{font-size:16px}
     .letter{font-size:15px;line-height:1.7}
     .cover-title{font-size:34px}
     .quote{font-size:20px}
@@ -146,13 +149,12 @@
       cover: true,
       html: `<div class="cover">
         <span class="kicker">Lớp 12A1 &nbsp;•&nbsp; 2012 — 2027</span>
-        <div class="seal">12A1</div>
         <p class="cover-sub">Kính gửi thầy, cô</p>
         <h1 class="cover-title">Kỷ Niệm Ngày<br>Ra Trường</h1>
         <div class="rule"></div>
-        <p class="meta"><strong>Trường THPT Số 1 Mường Khương</strong><br>Thứ Sáu, ngày 01 tháng 01 năm 2027 &nbsp;•&nbsp; 13 giờ 30</p>
-        <p class="meta" style="color:var(--muted)">Người gửi: Lớp 12A1 &nbsp;•&nbsp; Người nhận: Quý thầy, cô</p>
-        <div class="actions"><button class="btn gold" type="button" data-action="open-book">Mở Thư Ra Xem</button></div>
+        <p class="meta"><strong>Trường THPT Số 1 Mường Khương</strong><br>Thứ Sáu, ngày 01 tháng 01 năm 2027<br><span class="time-line">13 giờ 30</span></p>
+        <p class="meta" style="color:var(--muted)">Người gửi: Lớp 12A1<br>Người nhận: Quý thầy, cô</p>
+        <div class="actions"><button class="btn gold" type="button" data-action="open-book">Mở Thiệp Mời</button></div>
       </div>`
     },
     {
