@@ -23,6 +23,7 @@
   .wrap{max-width:760px;margin:0 auto;padding:28px 18px 56px}
   .book{position:relative;background:var(--ivory);padding:12px;border:1px solid var(--line);border-radius:6px;box-shadow:0 24px 60px rgba(43,38,32,.16)}
   .book-stage{position:relative;height:min(780px, calc(100svh - 170px));overflow:hidden;perspective:2000px;cursor:grab}
+  @media (max-width:600px){ .book-stage{height:min(780px, calc(100svh - 150px))} }
   .page{position:relative;background:var(--ivory);padding:48px 52px 56px;height:100%;overflow:hidden;scrollbar-width:none;border-radius:4px}
   .page::-webkit-scrollbar{display:none}
   .page:before{content:"";position:absolute;inset:14px;border:1px solid var(--line);pointer-events:none}
@@ -58,8 +59,8 @@
   .detail span:first-child{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:600;padding-top:3px}
   .detail span:last-child{font-weight:600;text-align:right}
   .quote{font-family:"Playfair Display",serif;font-size:clamp(21px,4.5vw,25px);line-height:1.6;font-style:italic;font-weight:500;text-align:center;margin:26px auto 0;max-width:520px}
-  .schedule{max-width:520px;margin:22px auto 0;text-align:left}
-  .schedule div{display:flex;gap:20px;padding:15px 2px;border-bottom:1px solid var(--line);align-items:baseline}
+  .schedule{max-width:520px;margin:14px auto 0;text-align:left}
+  .schedule div{display:flex;gap:20px;padding:12px 2px;border-bottom:1px solid var(--line);align-items:baseline}
   .schedule div:last-child{border-bottom:0}
   .schedule time{flex:none;width:138px;font-family:"Playfair Display",serif;font-weight:700;color:var(--gold);font-size:17px;letter-spacing:.02em;white-space:nowrap}
   .schedule span{font-size:16px;line-height:1.6}
@@ -88,10 +89,12 @@
   .rsvp-card input{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:6px;padding:12px 14px;font-size:16px;background:#fff;color:var(--ink)}
   #rsvpError{margin:10px 0 0;font-size:14px;color:#B42318;min-height:20px;text-align:center}
   @media (max-width:600px){
-    .page,.turn-sheet .turn-inner{padding:40px 26px 44px}
-    .schedule div{gap:12px;padding:12px 2px}
-    .schedule time{width:104px;font-size:13px;letter-spacing:.02em;white-space:nowrap}
-    .schedule span{font-size:15px;line-height:1.55}
+    .page,.turn-sheet .turn-inner{padding:32px 24px 36px}
+    .rule{margin:10px auto}
+    .schedule{margin-top:10px}
+    .schedule div{gap:10px;padding:8px 2px}
+    .schedule time{width:96px;font-size:13px;letter-spacing:.02em;white-space:nowrap}
+    .schedule span{font-size:15px;line-height:1.5}
     .letter{font-size:15px;line-height:1.7}
     .cover-title{font-size:34px}
     .quote{font-size:20px}
