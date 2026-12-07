@@ -31,7 +31,7 @@
   .turn-sheet{border-radius:4px;overflow:hidden}
   .turn-sheet .turn-inner{position:absolute;inset:0;background:var(--ivory);padding:48px 52px 56px;border-radius:4px;box-shadow:24px 0 60px rgba(0,0,0,.18)}
   .turn-sheet .turn-inner:before{content:"";position:absolute;inset:14px;border:1px solid var(--line);pointer-events:none}
-  h2.sec{font-family:"Playfair Display",serif;font-size:clamp(34px,6.5vw,42px);line-height:1.2;margin:0 0 10px;text-align:center;font-weight:600}
+  h2.sec{font-family:"Playfair Display",serif;font-size:clamp(34px,6.5vw,42px);line-height:1.2;margin:0 0 10px;text-align:center;font-weight:600;text-wrap:balance}
   .sec-sub{text-align:center;color:var(--muted);margin:0 0 28px}
   .btn{display:inline-flex;align-items:center;gap:9px;border:0;cursor:pointer;background:var(--ink);color:#FDFBF6;padding:14px 28px;font-size:15px;border-radius:999px;font-weight:600;letter-spacing:.06em;transition:transform .3s ease,box-shadow .3s ease;text-decoration:none;position:relative;overflow:hidden}
   .btn:hover{transform:translateY(-2px);box-shadow:0 16px 32px rgba(43,38,32,.22)}
@@ -46,9 +46,9 @@
   .dust{display:none}
   .cover{text-align:center;padding-top:8px}
   .cover .kicker{display:block;margin-bottom:22px}
-  .cover-title{font-family:"Playfair Display",serif;font-size:clamp(36px,7.5vw,48px);line-height:1.18;letter-spacing:.01em;margin:6px 0 8px;font-weight:600}
-  .cover-sub{font-family:"Playfair Display",serif;font-style:italic;font-size:21px;color:var(--ink)}
-  .meta{font-size:15px;letter-spacing:.06em;line-height:1.9}
+  .cover-title{font-family:"Playfair Display",serif;font-size:clamp(36px,7.5vw,48px);line-height:1.18;letter-spacing:.01em;margin:6px 0 8px;font-weight:600;text-wrap:balance}
+  .cover-sub{font-family:"Playfair Display",serif;font-style:italic;font-size:21px;color:var(--ink);text-wrap:balance}
+  .meta{font-size:15px;letter-spacing:.06em;line-height:1.9;text-wrap:balance}
   .meta .time-line{font-family:"Playfair Display",serif;font-size:22px;font-weight:700;color:var(--gold);letter-spacing:.08em;white-space:nowrap}
   .letter{font-size:16px;line-height:1.85;max-width:520px;margin:0 auto;text-align:justify;text-align-last:center}
   .letter p{margin:0 0 14px}
@@ -58,22 +58,23 @@
   .detail div:last-child{border-bottom:0}
   .detail span:first-child{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:600;padding-top:3px}
   .detail span:last-child{font-weight:600;text-align:right}
+  .polaroid-box{display:inline-block;width:68%;text-align:left}
   .polaroid{background:#fff;padding:12px 12px 10px;border:1px solid #E8E0D0;border-radius:4px;box-shadow:0 8px 22px rgba(43,38,32,.22);position:relative}
   .polaroid img{display:block;width:100%;height:auto}
   .polaroid .tape{position:absolute;top:-13px;left:50%;width:110px;height:28px;margin-left:-55px;background:rgba(140,180,220,.55);transform:rotate(-2deg);box-shadow:0 2px 5px rgba(43,38,32,.15)}
   .polaroid .cap{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:center;margin-top:10px}
-  .quote{font-family:"Playfair Display",serif;font-size:clamp(21px,4.5vw,25px);line-height:1.6;font-style:italic;font-weight:500;text-align:center;margin:26px auto 0;max-width:520px}
+  .quote{font-family:"Playfair Display",serif;font-size:clamp(21px,4.5vw,25px);line-height:1.6;font-style:italic;font-weight:500;text-align:center;margin:26px auto 0;max-width:520px;text-wrap:balance}
   .schedule{max-width:520px;margin:14px auto 0;text-align:left}
   .schedule div{display:flex;gap:20px;padding:12px 2px;border-bottom:1px solid var(--line);align-items:baseline}
   .schedule div:last-child{border-bottom:0}
   .schedule time{flex:none;width:138px;font-family:"Playfair Display",serif;font-weight:700;color:var(--gold);font-size:17px;letter-spacing:.02em;white-space:nowrap}
-  .schedule span{font-size:16px;line-height:1.6}
+  .schedule span{font-size:16px;line-height:1.6;text-wrap:balance}
   .timeline{max-width:520px;margin:22px auto 0;text-align:left}
   .timeline article{position:relative;padding:0 0 22px 30px}
   .timeline article:before{content:"";position:absolute;left:5px;top:22px;bottom:0;width:1px;background:var(--line)}
   .timeline article:last-child:before{display:none}
   .timeline article:after{content:"";position:absolute;left:0;top:8px;width:11px;height:11px;border-radius:50%;background:var(--ivory);border:1.5px solid var(--gold)}
-  .timeline h3{font-family:"Playfair Display",serif;font-size:20px;margin:0 0 2px;font-weight:600;text-align:left}
+  .timeline h3{font-family:"Playfair Display",serif;font-size:20px;margin:0 0 2px;font-weight:600;text-align:left;text-wrap:balance}
   .timeline p{margin:0;color:var(--muted);font-size:15px;text-align:left}
   .center{text-align:center}
   .actions{display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;margin-top:24px}
@@ -93,6 +94,9 @@
   .rsvp-card input{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:6px;padding:12px 14px;font-size:16px;background:#fff;color:var(--ink)}
   #rsvpError{margin:10px 0 0;font-size:14px;color:#B42318;min-height:20px;text-align:center}
   @media (max-width:600px){
+    h2.sec{font-size:30px}
+    .polaroid-box{width:66%}
+    .polaroid .cap{font-size:10.5px;letter-spacing:.08em}
     .page,.turn-sheet .turn-inner{padding:32px 24px 36px}
     .rule{margin:10px auto}
     .schedule{margin-top:10px}
@@ -174,7 +178,7 @@
           <p>Ngày hội ngộ này, chúng ta xin được trở về, để nói lời cảm ơn, và để gặp lại những người đã cho chúng ta cả một thời học trò.</p>
           <p class="center" style="color:var(--muted)"><em>— Tập thể Lớp 12A1 —</em></p>
         </div>
-        <div style="margin-top:24px;text-align:center"><div class="polaroid" style="display:inline-block;width:68%;text-align:left"><div class="tape"></div><img src="Picture.jpg" alt="Tập thể Lớp 12A1" onload="fitInner(document.getElementById('page'))"><div class="cap">Tập thể Lớp 12A1 — 2012</div></div></div>`
+        <div style="margin-top:24px;text-align:center"><div class="polaroid polaroid-box"><div class="tape"></div><img src="Picture.jpg" alt="Tập thể Lớp 12A1" onload="fitInner(document.getElementById('page'))"><div class="cap">Tập thể Lớp 12A1 — 2012</div></div></div>`
     },
     {
       html: `<span class="kicker" style="display:block;text-align:center;margin-bottom:14px">Trân trọng kính mời</span>
@@ -274,10 +278,13 @@
     const pad = parseFloat(style.paddingTop || '0') + parseFloat(style.paddingBottom || '0');
     const avail = container.clientHeight - pad;
     const full = wrap.scrollHeight;
-    if (avail > 0 && full > avail) {
-      wrap.style.transform = 'scale(' + Math.max(0.4, avail / full) + ')';
-      wrap.style.transformOrigin = 'top center';
-    }
+    let s = 1;
+    if (avail > 0 && full > avail) s = Math.max(0.4, avail / full);
+    // Noi dung ngan hon khung thi can giua doc (vd bia), khong de trong day o duoi.
+    let y = 0;
+    if (avail > 0) y = Math.max(0, (avail - full * s) / 2);
+    wrap.style.transformOrigin = 'top center';
+    wrap.style.transform = 'translateY(' + y + 'px) scale(' + s + ')';
   }
   const pageEl = $('page'), sheet = $('turnSheet'), sheetInner = $('turnInner');
   function render(){
