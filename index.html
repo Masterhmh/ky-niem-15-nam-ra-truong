@@ -92,6 +92,9 @@
   .rsvp-choice{text-align:center;color:var(--gold);font-weight:700;margin:8px 0 4px}
   .rsvp-card label{display:block;font-size:14px;font-weight:700;margin:14px 0 6px}
   .rsvp-card input{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:6px;padding:12px 14px;font-size:16px;background:#fff;color:var(--ink)}
+  .wish-box{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:16px;line-height:1.6;background:#fff;color:var(--ink);font-family:"Be Vietnam Pro",system-ui,sans-serif;resize:vertical;min-height:120px;margin-top:18px}
+  .wish-box:focus{outline:2px solid var(--gold);outline-offset:1px}
+  .wish-note{font-size:14px;color:var(--muted);text-align:center;margin-top:12px}
   #rsvpError{margin:10px 0 0;font-size:14px;color:#B42318;min-height:20px;text-align:center}
   @media (max-width:600px){
     h2.sec{font-size:30px}
@@ -221,6 +224,16 @@
         </div>`
     },
     {
+      html: `<span class="kicker" style="display:block;text-align:center;margin-bottom:14px">Gửi tới Lớp 12A1</span>
+        <h2 class="sec">Lời Chúc</h2>
+        <div class="rule"></div>
+        <div class="letter">
+          <p>Thầy, cô và các bạn có điều gì muốn gửi gắm tới Lớp 12A1 không? Hãy viết vài dòng cảm nhận hoặc lời chúc để lưu lại làm kỷ niệm cho ngày hội ngộ này.</p>
+        </div>
+        <textarea id="wishText" class="wish-box" rows="5" placeholder="Viết cảm nhận hoặc lời chúc của bạn tại đây..."></textarea>
+        <p class="wish-note">Không bắt buộc — có thể để trống. Lời chúc sẽ được gửi cùng xác nhận tham dự ở trang sau.</p>`
+    },
+    {
       html: `<div class="center">
         <span class="kicker">Hẹn gặp lại</span>
         <h2 class="sec">Hẹn gặp thầy, cô và các bạn</h2>
@@ -247,6 +260,15 @@
   // Đáp án gợi nhớ: lưu theo đúng câu hỏi, giữ cả khi lật trang và khi mở lại link trên cùng trình duyệt.
   let promptAnswers = {};
   try { promptAnswers = JSON.parse(localStorage.getItem('prompt-answers-15-nam') || '{}') || {}; } catch(e) { promptAnswers = {}; }
+  // Loi chuc: luu ngay khi go, giu ca khi lat trang va khi mo lai link tren cung trinh duyet.
+  let wishText = '';
+  try { wishText = localStorage.getItem('wish-15-nam') || ''; } catch(e) { wishText = ''; }
+  function saveWishText(v){ wishText = v || ''; try { localStorage.setItem('wish-15-nam', wishText); } catch(e) {} }
+  function restoreWishState(container){
+    if (!container) return;
+    const ta = container.querySelector('#wishText');
+    if (ta) ta.value = wishText;
+  }
   function savePromptAnswers(){ try { localStorage.setItem('prompt-answers-15-nam', JSON.stringify(promptAnswers)); } catch(e) {} }
   function restorePromptState(container){
     if (!container) return;
@@ -337,7 +359,7 @@
   const pageEl = $('page'), sheet = $('turnSheet'), sheetInner = $('turnInner');
   function render(){
     pageEl.innerHTML = '<div class="page-fit">' + pages[current].html + '</div>';
-    restorePromptState(pageEl); bindPhotoLoad(pageEl); fitInner(pageEl);
+    restorePromptState(pageEl); restoreWishState(pageEl); bindPhotoLoad(pageEl); fitInner(pageEl);
     $('progressBar').style.width = ((current + 1) / pages.length * 100) + '%';
     pageEl.classList.toggle('is-cover', !!pages[current].cover);
     $('pageInd').textContent = (current + 1) + ' / ' + pages.length;
@@ -346,7 +368,7 @@
   }
   function setSheetFor(index){
     sheetInner.innerHTML = '<div class="page-fit">' + pages[index].html + '</div>';
-    restorePromptState(sheetInner); bindPhotoLoad(sheetInner); fitInner(sheetInner);
+    restorePromptState(sheetInner); restoreWishState(sheetInner); bindPhotoLoad(sheetInner); fitInner(sheetInner);
     sheet.classList.toggle('is-cover', !!pages[index].cover);
   }
   function goTo(index, fromCover){
@@ -374,6 +396,7 @@
   }
   function next(){ goTo(current + 1); }
   function prev(){ goTo(current - 1); }
+  document.addEventListener('input', e => { if (e.target && e.target.id === 'wishText') saveWishText(e.target.value); });
   $('nextBtn').addEventListener('click', next);
   $('prevBtn').addEventListener('click', prev);
   document.addEventListener('keydown', e => {
@@ -543,7 +566,7 @@
       // RSVP_FIELDS là 3 mã entry của 3 câu hỏi Họ và tên, Số điện thoại, Xác nhận. Chưa điền thì chưa gửi lên Sheet.
       // Không mở trang biểu mẫu: chỉ gửi ngầm trong nền, người dùng ở lại trong quyển sách.
       const RSVP_ENDPOINT = 'https://docs.google.com/forms/d/e/1FAIpQLSebNQLPKc1FsZSU4_S9bnA90uKVRlP3sB2icpHYwsGxvw9mQw/formResponse';
-      const RSVP_FIELDS = { name: 'entry.1478877037', phone: 'entry.496907100', choice: 'entry.165629815' };
+      const RSVP_FIELDS = { name: 'entry.1478877037', phone: 'entry.496907100', choice: 'entry.165629815', wish: 'entry.255953771' };
       const choice = modal ? modal.dataset.choice : '';
       const done = () => {
         if (modal) modal.classList.remove('open');
@@ -564,6 +587,7 @@
       }
       const fd = new FormData();
       fd.append(RSVP_FIELDS.name, name); fd.append(RSVP_FIELDS.phone, phone); fd.append(RSVP_FIELDS.choice, choice);
+      if (RSVP_FIELDS.wish && RSVP_FIELDS.wish.indexOf('__WISH_ENTRY_ID__') !== 0) fd.append(RSVP_FIELDS.wish, wishText);
       fetch(RSVP_ENDPOINT, { method: 'POST', mode: 'no-cors', body: fd })
         .then(done)
         .catch(() => { if (err) err.textContent = 'Gửi chưa thành công, bạn vui lòng bấm lại.'; });
