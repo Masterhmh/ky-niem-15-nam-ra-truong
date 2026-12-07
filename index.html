@@ -48,7 +48,7 @@
   .cover .kicker{display:block;margin-bottom:22px}
   .cover-title{font-family:"Playfair Display",serif;font-size:clamp(36px,7.5vw,48px);line-height:1.18;letter-spacing:.01em;margin:6px 0 8px;font-weight:600;text-wrap:balance}
   .cover-sub{font-family:"Playfair Display",serif;font-style:italic;font-size:21px;color:var(--ink);text-wrap:balance}
-  .meta{font-size:15px;letter-spacing:.06em;line-height:1.9;text-wrap:balance}
+  .meta{font-size:16px;letter-spacing:.06em;line-height:1.9;text-wrap:balance}
   .meta .time-line{font-family:"Playfair Display",serif;font-size:22px;font-weight:700;color:var(--gold);letter-spacing:.08em;white-space:nowrap}
   .letter{font-size:16px;line-height:1.85;max-width:520px;margin:0 auto;text-align:justify;text-align-last:center}
   .letter p{margin:0 0 14px}
@@ -58,7 +58,7 @@
   .detail div:last-child{border-bottom:0}
   .detail span:first-child{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:600;padding-top:3px}
   .detail span:last-child{font-weight:600;text-align:right}
-  .polaroid-box{display:inline-block;width:68%;text-align:left}
+  .polaroid-box{display:inline-block;width:58%;text-align:left}
   .polaroid{background:#fff;padding:12px 12px 10px;border:1px solid #E8E0D0;border-radius:4px;box-shadow:0 8px 22px rgba(43,38,32,.22);position:relative}
   .polaroid img{display:block;width:100%;height:auto}
   .polaroid .tape{position:absolute;top:-13px;left:50%;width:110px;height:28px;margin-left:-55px;background:rgba(140,180,220,.55);transform:rotate(-2deg);box-shadow:0 2px 5px rgba(43,38,32,.15)}
@@ -75,7 +75,7 @@
   .timeline article:last-child:before{display:none}
   .timeline article:after{content:"";position:absolute;left:0;top:8px;width:11px;height:11px;border-radius:50%;background:var(--ivory);border:1.5px solid var(--gold)}
   .timeline h3{font-family:"Playfair Display",serif;font-size:20px;margin:0 0 2px;font-weight:600;text-align:left;text-wrap:balance}
-  .timeline p{margin:0;color:var(--muted);font-size:15px;text-align:left}
+  .timeline p{margin:0;color:var(--muted);font-size:16px;text-align:left}
   .center{text-align:center}
   .actions{display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;margin-top:24px}
   .actions .btn{min-width:260px;justify-content:center}
@@ -104,6 +104,7 @@
     .schedule time{width:96px;font-size:13px;letter-spacing:.02em;white-space:nowrap}
     .schedule span{font-size:15px;line-height:1.5}
     .letter{font-size:15px;line-height:1.7}
+    .timeline p{font-size:15px}
     .cover-title{font-size:34px}
     .quote{font-size:20px}
     .schedule time{width:112px;font-size:14px}
@@ -178,7 +179,7 @@
           <p>Ngày hội ngộ này, chúng ta xin được trở về, để nói lời cảm ơn, và để gặp lại những người đã cho chúng ta cả một thời học trò.</p>
           <p class="center" style="color:var(--muted)"><em>— Tập thể Lớp 12A1 —</em></p>
         </div>
-        <div style="margin-top:24px;text-align:center"><div class="polaroid polaroid-box"><div class="tape"></div><img src="Picture.jpg" alt="Tập thể Lớp 12A1" onload="fitInner(document.getElementById('page'))"><div class="cap">Tập thể Lớp 12A1 — 2012</div></div></div>`
+        <div style="margin-top:24px;text-align:center"><div class="polaroid polaroid-box"><div class="tape"></div><img src="Picture.jpg" alt="Tập thể Lớp 12A1"><div class="cap">Tập thể Lớp 12A1 — 2012</div></div></div>`
     },
     {
       html: `<span class="kicker" style="display:block;text-align:center;margin-bottom:14px">Trân trọng kính mời</span>
@@ -268,7 +269,43 @@
     if (count) count.textContent = 'Câu hỏi ' + (next + 1) + ' / ' + prompts.length;
     restorePromptState(box.closest('.page') || box.parentElement);
   }
-  // Cố định kích thước trang: khung và trang kem luôn bằng nhau ở mọi trang; chỉ thu nhỏ nội dung bên trong khi nội dung dài hơn khung, để trang kem không co lại và không lộ khoảng navy.
+  // Ti le chung cho MOI trang: do chieu cao that cua ca 6 trang, lay ti le nho nhat
+  // (trang dai nhat) ap cho tat ca, de cung mot co chu CSS hien ra cung mot co that
+  // o moi trang va lat trang khong bi giat thu nho. Trang ngan hon thi can giua doc.
+  let globalScale = 1, photoRatio = 0, measureEl = null;
+  function getMeasureEl(){
+    if (!measureEl) {
+      measureEl = document.createElement('div');
+      measureEl.setAttribute('aria-hidden', 'true');
+      measureEl.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;pointer-events:none;';
+      document.body.appendChild(measureEl);
+    }
+    return measureEl;
+  }
+  function computeGlobalScale(){
+    const m = getMeasureEl();
+    const style = getComputedStyle(pageEl);
+    const padX = parseFloat(style.paddingLeft || '0') + parseFloat(style.paddingRight || '0');
+    const padY = parseFloat(style.paddingTop || '0') + parseFloat(style.paddingBottom || '0');
+    const avail = pageEl.clientHeight - padY;
+    const contentW = pageEl.clientWidth - padX;
+    if (avail <= 0 || contentW <= 0) return;
+    m.style.width = contentW + 'px';
+    let s = 1;
+    for (const pg of pages) {
+      m.innerHTML = '<div class="page-fit">' + pg.html + '</div>';
+      const wrap = m.querySelector('.page-fit');
+      if (wrap) {
+        // Anh trong o do co the chua tai xong (cao 0) -> dung ti le that cua anh de do dung.
+        const im = wrap.querySelector('img');
+        if (im && photoRatio > 0) im.style.aspectRatio = photoRatio;
+        const h = wrap.scrollHeight;
+        if (h > avail) s = Math.min(s, avail / h);
+      }
+    }
+    m.innerHTML = '';
+    globalScale = Math.max(0.4, s);
+  }
   function fitInner(container){
     if (!container) return;
     const wrap = container.querySelector('.page-fit');
@@ -278,18 +315,33 @@
     const pad = parseFloat(style.paddingTop || '0') + parseFloat(style.paddingBottom || '0');
     const avail = container.clientHeight - pad;
     const full = wrap.scrollHeight;
-    let s = 1;
-    if (avail > 0 && full > avail) s = Math.max(0.4, avail / full);
-    // Noi dung ngan hon khung thi can giua doc (vd bia), khong de trong day o duoi.
+    const s = globalScale;
     let y = 0;
     if (avail > 0) y = Math.max(0, (avail - full * s) / 2);
     wrap.style.transformOrigin = 'top center';
     wrap.style.transform = 'translateY(' + y + 'px) scale(' + s + ')';
   }
+  function refitAll(){
+    computeGlobalScale();
+    fitInner(pageEl);
+  }
+  // Anh polaroid tai xong thi do lai ti le chung (anh co chieu cao that roi).
+  function bindPhotoLoad(container){
+    const im = container ? container.querySelector('.polaroid img') : null;
+    if (!im) return;
+    if (im.complete && im.naturalWidth > 0) {
+      photoRatio = im.naturalWidth / im.naturalHeight;
+      return;
+    }
+    im.addEventListener('load', () => {
+      if (im.naturalWidth > 0) photoRatio = im.naturalWidth / im.naturalHeight;
+      refitAll();
+    }, { once: true });
+  }
   const pageEl = $('page'), sheet = $('turnSheet'), sheetInner = $('turnInner');
   function render(){
     pageEl.innerHTML = '<div class="page-fit">' + pages[current].html + '</div>';
-    restorePromptState(pageEl); fitInner(pageEl);
+    restorePromptState(pageEl); bindPhotoLoad(pageEl); fitInner(pageEl);
     $('progressBar').style.width = ((current + 1) / pages.length * 100) + '%';
     pageEl.classList.toggle('is-cover', !!pages[current].cover);
     $('pageInd').textContent = (current + 1) + ' / ' + pages.length;
@@ -298,7 +350,7 @@
   }
   function setSheetFor(index){
     sheetInner.innerHTML = '<div class="page-fit">' + pages[index].html + '</div>';
-    restorePromptState(sheetInner); fitInner(sheetInner);
+    restorePromptState(sheetInner); bindPhotoLoad(sheetInner); fitInner(sheetInner);
     sheet.classList.toggle('is-cover', !!pages[index].cover);
   }
   function goTo(index, fromCover){
@@ -536,9 +588,10 @@
   }
   setInterval(tick, 1000);
 
-  render(); tick();
-  window.addEventListener('resize', () => fitInner(pageEl));
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitInner(pageEl));
+  refitAll(); render(); tick();
+  window.addEventListener('resize', () => refitAll());
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => refitAll());
+  window.addEventListener('load', () => refitAll());
 </script>
 <div class="rsvp-modal" id="rsvpModal" role="dialog" aria-modal="true" aria-labelledby="rsvpTitle">
   <div class="rsvp-card">
