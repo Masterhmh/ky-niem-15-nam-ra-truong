@@ -143,7 +143,7 @@
   </div>
 </div>
 
-<audio id="bgAudio" src="music.mp3?v=20261206-chorus2" loop preload="auto" autoplay playsinline></audio>
+<audio id="bgAudio" src="music.mp3?v=20261206-chorus2" loop preload="auto" playsinline></audio>
 
 <script>
   const $ = id => document.getElementById(id);
@@ -337,7 +337,7 @@
     else if (x < rect.width * 0.28) prev();
   });
 
-  // Nhạc nền phát từ file music.mp3 trong repo, có nút Tắt/Bật. Nếu file chưa tải được thì dùng giai điệu dự phòng.
+  // Nhạc nền phát từ file music.mp3 trong repo, có nút Tắt/Bật. Giai điệu dự phòng chỉ dùng khi file mp3 thật sự lỗi; nhạc bắt đầu ở thao tác chạm/bấm/phím đầu tiên vì điện thoại chặn tự phát có tiếng.
   let musicOn = false, musicAutoStarted = false;
   let audioCtx = null, musicTimer = null, noteIndex = 0;
   // Mong Uoc Ky Niem Xua (Nguyen Xuan Phuong) - diep khuc, giong La truong, doc tu sheet truongca: [tan so Hz, so phach], nhip 78 BPM. 0 = nghi.
@@ -381,62 +381,52 @@
   }
   function stopFallback(){ if (musicTimer) { clearTimeout(musicTimer); musicTimer = null; } }
   function setMusicLabel(){ $('musicLabel').textContent = musicOn ? 'Tắt Nhạc' : 'Bật Nhạc'; }
-  function startMusic(){
-    if (musicOn) return;
-    musicOn = true; setMusicLabel();
+  function tryPlayMp3(){
     const audio = $('bgAudio');
-    if (audio) {
-      audio.volume = 0.5;
-      const played = audio.play();
-      if (played && played.catch) played.catch(() => { if (musicOn) startFallback(); });
-      audio.addEventListener('error', () => { if (musicOn) startFallback(); }, { once: true });
-      return;
+    if (!audio) return Promise.reject(new Error('no-audio'));
+    audio.muted = false; audio.volume = 0.5;
+    let played;
+    try { played = audio.play(); } catch(e) { return Promise.reject(e); }
+    if (played && played.then) {
+      return played.then(() => { stopFallback(); }).catch(err => {
+        // Chi dung du phong khi file that su loi giai ma/tai; bi chan tu phat thi doi thao tac sau.
+        if (err && err.name === 'NotSupportedError') startFallback();
+        throw err;
+      });
     }
-    startFallback();
+    stopFallback();
+    return Promise.resolve();
+  }
+  function startMusic(){
+    if (musicOn) { const a = $('bgAudio'); if (a && a.paused && !musicTimer) tryPlayMp3().catch(()=>{}); return; }
+    musicOn = true; setMusicLabel();
+    tryPlayMp3().catch(()=>{});
   }
   function stopMusic(){
-    musicOn = false; try { mutedAutoplay = false; } catch(e) {} setMusicLabel(); stopFallback();
+    musicOn = false; setMusicLabel(); stopFallback();
     const audio = $('bgAudio');
     if (audio) { try { audio.pause(); } catch(e) {} }
   }
-  $('musicBtn').addEventListener('click', () => { if (mutedAutoplay) { unmuteAutoplay(); return; } musicAutoStarted = true; musicOn ? stopMusic() : startMusic(); });
+  $('musicBtn').addEventListener('click', () => { musicAutoStarted = true; musicOn ? stopMusic() : startMusic(); });
 
-  // Mở trang lên là thử chạy nhạc luôn; trình duyệt thường chặn phát có tiếng khi chưa có thao tác,
-  // nên nếu lần thử đầu bị chặn thì nhạc sẽ tự bắt đầu ở thao tác chạm/bấm/phím đầu tiên trên trang,
-  // không cần chờ tới khi mở sách. Bấm nút nhạc thì không tính là thao tác tự bắt đầu này.
-  let mutedAutoplay = false;
-  function unmuteAutoplay(){
-    const audio = $('bgAudio');
-    if (!audio || !mutedAutoplay) return;
-    mutedAutoplay = false;
-    audio.muted = false; audio.volume = 0.5;
-    if (!audio.paused) { musicOn = true; musicAutoStarted = true; setMusicLabel(); }
-  }
-  function attemptAutoplay(){
-    const audio = $('bgAudio');
-    if (!audio || musicOn) return;
-    audio.muted = false; audio.volume = 0.5;
-    const played = audio.play();
-    if (played && played.then) {
-      played.then(() => { musicOn = true; musicAutoStarted = true; setMusicLabel(); }).catch(() => {
-        // Bị chặn phát có tiếng: phát tắt tiếng trước (trình duyệt thường cho phép), rồi tự bật tiếng lại ngay sau đó.
-        audio.muted = true;
-        const mutedPlayed = audio.play();
-        if (mutedPlayed && mutedPlayed.then) {
-          mutedPlayed.then(() => { mutedAutoplay = true; setTimeout(unmuteAutoplay, 400); }).catch(() => {});
-        }
-      });
-    } else { musicOn = true; musicAutoStarted = true; setMusicLabel(); }
-  }
-  document.addEventListener('pointerdown', e => {
-    if (e.target.closest('#musicBtn')) return;
-    if (mutedAutoplay) { unmuteAutoplay(); return; }
+  // iOS/Android chan phat co tieng khi chua co thao tac, nen nhac bat dau o thao tac
+  // cham/bam/phim dau tien (nut Mo Thiep Moi / lat trang cung la mot thao tac).
+  // Neu lan thu bi chan, moi lan cham sau se thu lai cho toi khi file mp3 chay duoc.
+  function kickMusic(){
+    const a = $('bgAudio');
     if (!musicOn) { musicAutoStarted = true; startMusic(); }
-  }, { once: true, passive: true });
-  document.addEventListener('keydown', () => { if (mutedAutoplay) { unmuteAutoplay(); return; } if (!musicOn) { musicAutoStarted = true; startMusic(); } }, { once: true });
-  document.addEventListener('touchstart', () => { if (mutedAutoplay) { unmuteAutoplay(); return; } if (!musicOn) { musicAutoStarted = true; startMusic(); } }, { once: true, passive: true });
-  document.addEventListener('wheel', () => { if (mutedAutoplay) { unmuteAutoplay(); return; } if (!musicOn) { musicAutoStarted = true; startMusic(); } }, { once: true, passive: true });
-  attemptAutoplay();
+    else if (a && a.paused && !musicTimer) { tryPlayMp3().catch(()=>{}); }
+  }
+  document.addEventListener('pointerdown', kickMusic, { passive: true });
+  document.addEventListener('touchstart', kickMusic, { passive: true });
+  document.addEventListener('keydown', kickMusic);
+  document.addEventListener('wheel', kickMusic, { passive: true });
+  // File mp3 that su loi thi dung du phong; mp3 chay lai duoc thi tat du phong.
+  (function(){
+    const a = $('bgAudio'); if (!a) return;
+    a.addEventListener('error', () => { if (musicOn && !musicTimer) startFallback(); });
+    a.addEventListener('playing', () => { stopFallback(); });
+  })();
 
   function celebrate(){
     const layer = document.createElement('div');
