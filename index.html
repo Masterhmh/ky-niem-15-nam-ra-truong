@@ -37,7 +37,7 @@
   .btn:hover{transform:translateY(-2px);box-shadow:0 16px 32px rgba(43,38,32,.22)}
   .btn.gold{background:#2B2620;color:#FDFBF6}
   .btn.light{background:transparent;color:var(--ink);border:1px solid var(--line)}
-  .page-fit{transition:transform .35s ease;width:100%}
+  .page-fit{width:100%}
   .confetti{position:fixed;inset:0;pointer-events:none;z-index:200;overflow:hidden}
   .confetti i{position:absolute;top:-16px;width:9px;height:14px;animation:confetti-fall 3.2s ease-in forwards}
   @keyframes confetti-fall{to{transform:translateY(105vh) rotate(720deg);opacity:.2}}
@@ -308,11 +308,12 @@
   }
   // Moi trang can tren (khong can giua doc): mep tren giong nhau o moi trang
   // nen lat trang khong giat doc. Trang ngan thi trong phia duoi nhu sach that.
+  // Khong dung transition cho .page-fit: transform phai ap ngay lap tuc,
+  // neu khong moi lan lat trang noi dung lai chay tu to ve nho trong 0,35s.
   function fitInner(container){
     if (!container) return;
     const wrap = container.querySelector('.page-fit');
     if (!wrap) return;
-    wrap.style.transform = '';
     wrap.style.transformOrigin = 'top center';
     wrap.style.transform = 'scale(' + globalScale + ')';
   }
