@@ -231,7 +231,8 @@
           <p>Thầy, cô và các bạn có điều gì muốn gửi gắm tới Lớp 12A1 không? Hãy viết vài dòng cảm nhận hoặc lời chúc để lưu lại làm kỷ niệm cho ngày hội ngộ này.</p>
         </div>
         <textarea id="wishText" class="wish-box" rows="5" placeholder="Viết cảm nhận hoặc lời chúc của bạn tại đây..."></textarea>
-        <p class="wish-note">Không bắt buộc — có thể để trống. Lời chúc sẽ được gửi cùng xác nhận tham dự ở trang sau.</p>`
+        <p class="wish-note">Không bắt buộc — có thể để trống. Lời chúc sẽ được gửi cùng xác nhận tham dự ở trang sau.</p>
+        <div class="actions" style="margin-top:20px"><button class="btn gold" type="button" data-action="next-page">Gửi Lời Chúc Cùng Xác Nhận</button></div>`
     },
     {
       html: `<div class="center">
@@ -541,6 +542,7 @@
     if (promptBox) { advancePrompt(promptBox); fitInner(promptBox.closest('.page') || promptBox.closest('.turn-inner')); return; }
     const act = e.target.closest('[data-action]');
     if (act && act.dataset.action === 'open-book') { goTo(1, true); return; }
+    if (act && act.dataset.action === 'next-page') { next(); return; }
     const rsvp = e.target.closest('[data-rsvp]');
     if (rsvp) {
       const modal = $('rsvpModal');
