@@ -63,12 +63,12 @@
   .polaroid img{display:block;width:100%;height:auto}
   .polaroid .tape{position:absolute;top:-13px;left:50%;width:110px;height:28px;margin-left:-55px;background:rgba(140,180,220,.55);transform:rotate(-2deg);box-shadow:0 2px 5px rgba(43,38,32,.15)}
   .polaroid .cap{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:center;margin-top:10px}
-  .quote{font-family:"Playfair Display",serif;font-size:clamp(21px,4.5vw,25px);line-height:1.6;font-style:italic;font-weight:500;text-align:center;margin:26px auto 0;text-wrap:balance}
+  .quote{font-family:"Playfair Display",serif;font-size:clamp(21px,4.5vw,25px);line-height:1.6;font-style:italic;font-weight:500;text-align:center;margin:26px auto 0}
   .schedule{margin:14px auto 0;text-align:left}
   .schedule div{display:flex;gap:20px;padding:12px 2px;border-bottom:1px solid var(--line);align-items:baseline}
   .schedule div:last-child{border-bottom:0}
   .schedule time{flex:none;width:138px;font-family:"Playfair Display",serif;font-weight:700;color:var(--gold);font-size:17px;letter-spacing:.02em;white-space:nowrap}
-  .schedule span{font-size:16px;line-height:1.6;text-wrap:balance}
+  .schedule span{font-size:16px;line-height:1.6}
   .timeline{margin:22px auto 0;text-align:left}
   .timeline article{position:relative;padding:0 0 22px 30px}
   .timeline article:before{content:"";position:absolute;left:5px;top:22px;bottom:0;width:1px;background:var(--line)}
@@ -106,7 +106,7 @@
     .letter{font-size:15px;line-height:1.6}
     .timeline p{font-size:15px}
     .cover-title{font-size:34px}
-    .quote{font-size:20px}
+    .quote{font-size:16px}
     .schedule time{width:112px;font-size:14px}
     .count b{font-size:24px}
   }
@@ -193,20 +193,20 @@
           <div><span>Địa điểm</span><span>Trường THPT Số 1<br>Mường Khương</span></div>
           <div><span>Lớp</span><span>12A1 — 2012 — 2027</span></div>
         </div>
-        <p class="quote">“Sự hiện diện của thầy, cô và các bạn là món quà ý nghĩa nhất cho ngày hội ngộ này.”</p>`
+        <p class="quote">“Sự hiện diện của thầy, cô và các bạn<br>là món quà ý nghĩa nhất cho ngày hội ngộ này.”</p>`
     },
     {
       html: `<span class="kicker" style="display:block;text-align:center;margin-bottom:14px">Thứ Sáu, 01/01/2027</span>
         <h2 class="sec">Lịch trình</h2>
         <div class="rule"></div>
         <div class="schedule">
-          <div><time>14h00 – 14h30</time><span>Tuyên bố lý do, giới thiệu đại biểu</span></div>
+          <div><time>14h00 – 14h30</time><span>Tuyên bố lý do, giới&nbsp;thiệu&nbsp;đại&nbsp;biểu</span></div>
           <div><time>14h30 – 14h40</time><span>Clip của lớp</span></div>
           <div><time>14h40 – 14h50</time><span>Đại diện lớp phát biểu</span></div>
-          <div><time>14h50 – 15h00</time><span>Ban Giám hiệu phát biểu</span></div>
-          <div><time>15h00 – 15h15</time><span>Giáo viên chủ nhiệm lớp 12A1 phát biểu</span></div>
-          <div><time>15h15 – 15h30</time><span>Tâm sự thầy cô bộ môn và học sinh lớp</span></div>
-          <div><time>15h30 – 16h30</time><span>Tặng quà lưu niệm, chụp ảnh</span></div>
+          <div><time>14h50 – 15h00</time><span>Ban Giám&nbsp;hiệu phát biểu</span></div>
+          <div><time>15h00 – 15h15</time><span>Giáo viên chủ nhiệm lớp&nbsp;12A1 phát biểu</span></div>
+          <div><time>15h15 – 15h30</time><span>Tâm sự thầy cô bộ&nbsp;môn và học&nbsp;sinh lớp</span></div>
+          <div><time>15h30 – 16h30</time><span>Tặng quà lưu niệm, chụp&nbsp;ảnh</span></div>
           <div><time>18h00</time><span>Liên hoan</span></div>
         </div>`
     },
@@ -225,7 +225,7 @@
         <span class="kicker">Hẹn gặp lại</span>
         <h2 class="sec">Hẹn gặp thầy, cô và các bạn</h2>
         <div class="rule"></div>
-        <p class="quote">“15 năm có thể làm thay đổi<br>rất nhiều thứ, nhưng không làm<br>phai đi tình thầy trò và tình bạn.”</p>
+        <p class="quote">“15 năm có thể làm thay đổi rất nhiều thứ, nhưng<br>không làm phai đi tình thầy trò và tình bạn.”</p>
         <p style="margin-top:20px"><strong>Thầy, cô và các bạn có tham dự<br>ngày hội ngộ này không?</strong></p>
         <div class="actions">
           <button class="btn gold" type="button" data-rsvp="Tôi sẽ tham dự">Tôi Sẽ Tham Dự</button>
