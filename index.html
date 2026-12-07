@@ -45,8 +45,8 @@
   .progress div{height:100%;background:var(--gold);border-radius:999px;transition:width .6s ease}
   .dust{display:none}
   .cover{text-align:center;padding-top:8px}
-  .cover .kicker{display:block;margin-bottom:22px}
-  .cover-title{font-family:"Playfair Display",serif;font-size:clamp(36px,7.5vw,48px);line-height:1.18;letter-spacing:.01em;margin:6px 0 8px;font-weight:600;text-wrap:balance}
+  .cover .kicker{display:block;margin-bottom:30px}
+  .cover-title{font-family:"Playfair Display",serif;font-size:clamp(36px,7.5vw,48px);line-height:1.18;letter-spacing:.01em;margin:10px 0 14px;font-weight:600;text-wrap:balance}
   .cover-sub{font-family:"Playfair Display",serif;font-style:italic;font-size:21px;color:var(--ink);text-wrap:balance}
   .meta{font-size:16px;letter-spacing:.06em;line-height:1.9;text-wrap:balance}
   .meta .time-line{font-family:"Playfair Display",serif;font-size:22px;font-weight:700;color:var(--gold);letter-spacing:.08em;white-space:nowrap}
@@ -306,20 +306,15 @@
     m.innerHTML = '';
     globalScale = Math.max(0.4, s);
   }
+  // Moi trang can tren (khong can giua doc): mep tren giong nhau o moi trang
+  // nen lat trang khong giat doc. Trang ngan thi trong phia duoi nhu sach that.
   function fitInner(container){
     if (!container) return;
     const wrap = container.querySelector('.page-fit');
     if (!wrap) return;
     wrap.style.transform = '';
-    const style = getComputedStyle(container);
-    const pad = parseFloat(style.paddingTop || '0') + parseFloat(style.paddingBottom || '0');
-    const avail = container.clientHeight - pad;
-    const full = wrap.scrollHeight;
-    const s = globalScale;
-    let y = 0;
-    if (avail > 0) y = Math.max(0, (avail - full * s) / 2);
     wrap.style.transformOrigin = 'top center';
-    wrap.style.transform = 'translateY(' + y + 'px) scale(' + s + ')';
+    wrap.style.transform = 'scale(' + globalScale + ')';
   }
   function refitAll(){
     computeGlobalScale();
