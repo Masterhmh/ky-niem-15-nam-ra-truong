@@ -95,22 +95,30 @@
   .wish-box{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:16px;line-height:1.6;background:#fff;color:var(--ink);font-family:"Be Vietnam Pro",system-ui,sans-serif;resize:vertical;min-height:120px;margin-top:18px}
   .wish-box:focus{outline:2px solid var(--gold);outline-offset:1px}
   .wish-note{font-size:14px;color:var(--muted);text-align:center;margin-top:12px}
+  .mosaic{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+  .mosaic .tile{position:relative;aspect-ratio:4/5;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+  .mosaic .tile span{font-size:12px;color:var(--muted);text-align:center;padding:6px;line-height:1.4}
+  .mosaic .tile img{width:100%;height:100%;object-fit:cover;display:block}
   #rsvpError{margin:10px 0 0;font-size:14px;color:#B42318;min-height:20px;text-align:center}
   @media (max-width:600px){
-    h2.sec{font-size:30px}
+    h2.sec{font-size:32px}
     .polaroid-box{width:58%}
     .polaroid .cap{font-size:10.5px;letter-spacing:.08em}
     .page,.turn-sheet .turn-inner{padding:32px 20px 36px}
     .rule{margin:10px auto}
     .schedule{margin-top:10px}
-    .schedule div{display:block;padding:7px 2px}
-    .schedule time{display:block;width:auto;font-size:14px;letter-spacing:.12em;margin-bottom:2px;white-space:nowrap}
-    .schedule span{display:block;font-size:15px;line-height:1.5}
-    .letter{font-size:15px;line-height:1.6}
-    .timeline p{font-size:15px}
-    .cover-title{font-size:34px}
-    .quote{font-size:16px}
-    .count b{font-size:24px}
+    .schedule div{display:block;padding:6px 2px}
+    .schedule time{display:block;width:auto;font-size:15px;letter-spacing:.12em;margin-bottom:2px;white-space:nowrap}
+    .schedule span{display:block;font-size:16px;line-height:1.5}
+    .letter{font-size:16px;line-height:1.5;margin-bottom:10px}
+    .timeline p{font-size:16px}
+    .timeline h3{font-size:21px}
+    .detail span:first-child{font-size:13px}
+    .wish-note{font-size:15px}
+    .btn{font-size:16px}
+    .cover-title{font-size:36px}
+    .quote{font-size:17px}
+    .count b{font-size:25px}
   }
   .book-nav{display:flex;align-items:center;justify-content:space-between;margin-top:16px}
   .navbtn{background:transparent;border:1px solid var(--line);border-radius:999px;color:var(--ink);padding:11px 16px;cursor:pointer;display:inline-flex;align-items:center}
@@ -179,7 +187,6 @@
           <p>Mười&nbsp;lăm năm trước, chúng ta bước vào lớp&nbsp;học này với bao bỡ&nbsp;ngỡ. Thầy, cô đã dìu&nbsp;dắt chúng ta qua từng bài&nbsp;học, từng kỳ&nbsp;thi, và cả những ngày tháng tuổi&nbsp;trẻ tưởng chừng dài mãi.</p>
           <p>Thời gian đưa mỗi người đi một hướng khác nhau, nhưng có một điều không thay đổi: chúng ta vẫn là học trò Lớp 12A1 của thầy, cô, và vẫn là bạn của nhau.</p>
           <p>Ngày hội ngộ này, chúng ta xin được trở về, để nói lời cảm ơn, và để gặp lại những người đã cho chúng ta cả một thời học trò.</p>
-          <p class="center" style="color:var(--muted)"><em>— Tập thể Lớp 12A1 —</em></p>
         </div>
         <div style="margin-top:10px;text-align:center"><div class="polaroid polaroid-box"><div class="tape"></div><img src="Picture.jpg" alt="Tập thể Lớp 12A1"><div class="cap">Tập thể Lớp 12A1 — 2012</div></div></div>`
     },
@@ -221,6 +228,18 @@
           <article><h3>2012 — 2027 — Mỗi&nbsp;người một hành trình</h3><p>15 năm trưởng thành, nhưng tình thầy&nbsp;trò và tình&nbsp;bạn cùng lớp vẫn còn đó.</p></article>
           <article><h3>01/01/2027 — Trở về</h3><p>14 giờ, Lớp 12A1 gặp lại thầy, cô và các bạn tại chính nơi mọi kỷ&nbsp;niệm bắt đầu.</p></article>
         </div>`
+    },
+    {
+      html: `<span class="kicker" style="display:block;text-align:center;margin-bottom:14px">Lớp 12A1 — 2012 — 2027</span>
+        <h2 class="sec">Các Thành Viên</h2>
+        <div class="rule"></div>
+        <div class="mosaic"><div class="tile"><span>Thành viên 1</span></div><div class="tile"><span>Thành viên 2</span></div><div class="tile"><span>Thành viên 3</span></div><div class="tile"><span>Thành viên 4</span></div><div class="tile"><span>Thành viên 5</span></div><div class="tile"><span>Thành viên 6</span></div><div class="tile"><span>Thành viên 7</span></div><div class="tile"><span>Thành viên 8</span></div><div class="tile"><span>Thành viên 9</span></div></div>`
+    },
+    {
+      html: `<span class="kicker" style="display:block;text-align:center;margin-bottom:14px">Lớp 12A1 — 2012 — 2027</span>
+        <h2 class="sec">Các Thành Viên</h2>
+        <div class="rule"></div>
+        <div class="mosaic"><div class="tile"><span>Thành viên 10</span></div><div class="tile"><span>Thành viên 11</span></div><div class="tile"><span>Thành viên 12</span></div><div class="tile"><span>Thành viên 13</span></div><div class="tile"><span>Thành viên 14</span></div><div class="tile"><span>Thành viên 15</span></div><div class="tile"><span>Thành viên 16</span></div><div class="tile"><span>Thành viên 17</span></div><div class="tile"><span>Thành viên 18</span></div></div>`
     },
     {
       html: `<span class="kicker" style="display:block;text-align:center;margin-bottom:14px">Gửi tới Lớp 12A1</span>
